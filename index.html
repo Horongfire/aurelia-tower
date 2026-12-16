@@ -86,34 +86,62 @@
   ]
   </script>
 
-  <!-- rooms: a pinned horizontal walk through the residence -->
-  <section class="rooms" id="rooms" aria-labelledby="roomsHead">
-    <div class="rooms-stage">
-      <div class="rooms-head">
-        <h2 class="section-head" id="roomsHead">Walk the residence.</h2>
-        <p class="rooms-count num" aria-hidden="true"><span id="roomNo">1</span> of 4</p>
+  <!-- rooms: stand in each room and look around; doorways, the room list, the plan or the scroll walk you on -->
+  <section class="walk" id="rooms" aria-labelledby="walkHead">
+    <div class="walk-stage">
+      <canvas class="walk-canvas" tabindex="0" aria-label="A 360 degree view of the room. Drag, or use the arrow keys, to look around."></canvas>
+      <img class="walk-fallback" src="assets/living.webp" alt="" width="1344" height="752" loading="lazy">
+      <div class="walk-shade" aria-hidden="true"></div>
+      <div class="walk-doors" id="walkSpots"></div>
+      <div class="walk-copy">
+        <h2 class="section-head" id="walkHead">Walk the residence.</h2>
+        <div class="walk-room" aria-live="polite">
+          <p class="walk-name"><span id="walkName">Living</span> <span class="walk-area num" id="walkArea">62 m²</span></p>
+          <p class="walk-line" id="walkLine"></p>
+        </div>
+        <p class="walk-hint">Drag to look around. Tap a doorway to walk through it, or keep scrolling.</p>
       </div>
-      <div class="rooms-track" id="roomsTrack">
-        <figure class="room">
-          <div class="room-pic"><img src="assets/living.webp" alt="Corner living room with a boucle sofa, a walnut table and windows over the bay at golden hour" width="1344" height="752" loading="lazy"></div>
-          <figcaption><span class="room-name">Living</span><span class="room-area num">62 m²</span></figcaption>
+      <div class="walk-foot">
+        <figure class="walk-map">
+          <svg id="walkMap" viewBox="0 0 320 220" role="group" aria-label="Plan of the floor 61 penthouse. The gold dot is where you stand."></svg>
         </figure>
-        <figure class="room">
-          <div class="room-pic"><img src="assets/kitchen.webp" alt="Kitchen with a travertine island, walnut cabinets and three ceramic pendants" width="1344" height="752" loading="lazy"></div>
-          <figcaption><span class="room-name">Kitchen</span><span class="room-area num">28 m²</span></figcaption>
-        </figure>
-        <figure class="room">
-          <div class="room-pic"><img src="assets/bedroom.webp" alt="Main bedroom with a low walnut bed, sheer curtains and the bay outside" width="1344" height="752" loading="lazy"></div>
-          <figcaption><span class="room-name">Main bedroom</span><span class="room-area num">34 m²</span></figcaption>
-        </figure>
-        <figure class="room">
-          <div class="room-pic"><img src="assets/bath.webp" alt="Bathroom with a stone bathtub in front of a window over the bay" width="1344" height="752" loading="lazy"></div>
-          <figcaption><span class="room-name">Bath</span><span class="room-area num">16 m²</span></figcaption>
-        </figure>
+        <div class="walk-nav">
+          <p class="walk-count num" aria-hidden="true"><span id="walkNo">1</span> of 5</p>
+          <nav class="walk-steps" id="walkSteps" aria-label="Rooms"></nav>
+        </div>
       </div>
-      <div class="rooms-progress" aria-hidden="true"><span id="roomsBar"></span></div>
     </div>
   </section>
+
+  <script type="application/json" id="walkPlan">
+  {
+    "rooms": [["Living", 12, 12, 130, 110, "62 m²"], ["Kitchen", 142, 12, 64, 88, "28 m²"], ["Bath", 206, 12, 40, 88, "16 m²"], ["Main bedroom", 246, 12, 62, 110, "34 m²"], ["Hall", 142, 100, 104, 22, ""], ["Terrace", 12, 122, 90, 86, "30 m²"], ["Bedroom", 102, 122, 100, 86, "22 m²"], ["Bedroom", 202, 122, 106, 86, "20 m²"]],
+    "glass": "M12 122 L12 12 L308 12 L308 122",
+    "rail": "M12 122 L12 208 L102 208",
+    "spots": [
+      {"id": "living", "name": "Living room", "short": "Living", "area": "62 m²", "x": 72, "y": 64, "north": -150, "start": -20,
+       "line": "The sofa faces the bridge. The kitchen opens off one side, the bedrooms are down the hall.",
+       "still": "assets/living.webp", "alt": "Corner living room with a boucle sofa and windows over the bay at golden hour",
+       "links": [{"to": "kitchen", "yaw": -162, "pitch": -6}, {"to": "terrace", "yaw": -50, "pitch": -10}, {"to": "bedroom", "yaw": 162, "pitch": -6}]},
+      {"id": "kitchen", "name": "Kitchen", "short": "Kitchen", "area": "28 m²", "x": 174, "y": 58, "north": -115, "start": 10,
+       "line": "A travertine island three metres long, walnut to the ceiling, the sun over the sink at six.",
+       "still": "assets/kitchen.webp", "alt": "Kitchen with a travertine island, walnut cabinets and three ceramic pendants",
+       "links": [{"to": "living", "yaw": 176, "pitch": -8}, {"to": "bedroom", "yaw": 152, "pitch": -4}]},
+      {"id": "bedroom", "name": "Main bedroom", "short": "Bedroom", "area": "34 m²", "x": 277, "y": 64, "north": -95, "start": -25,
+       "line": "The bed faces the sunset. Walnut wardrobes, linen curtains, the bath through the door.",
+       "still": "assets/bedroom.webp", "alt": "Main bedroom with a low walnut bed, sheer curtains and the bay outside",
+       "links": [{"to": "bath", "yaw": -150, "pitch": -6}, {"to": "kitchen", "yaw": 112, "pitch": -4}]},
+      {"id": "bath", "name": "Bath", "short": "Bath", "area": "16 m²", "x": 226, "y": 56, "north": -20, "start": 0,
+       "line": "A travertine tub at the window. At 226 metres nobody looks in.",
+       "still": "assets/bath.webp", "alt": "Bathroom with a stone bathtub in front of a window over the bay",
+       "links": [{"to": "bedroom", "yaw": -168, "pitch": -6}]},
+      {"id": "terrace", "name": "Terrace", "short": "Terrace", "area": "30 m²", "x": 57, "y": 165, "north": -95, "start": 4,
+       "line": "Cut into the facade between the bronze fins. A table for eight, and the whole bay.",
+       "still": "assets/terrace.webp", "alt": "The corner terrace between bronze fins, a table for eight and the bay at golden hour",
+       "links": [{"to": "living", "yaw": 178, "pitch": -6}]}
+    ]
+  }
+  </script>
 
   <!-- floors: pick a floor on the tower, read its residence -->
   <section class="floors" id="floors" aria-labelledby="floorsHead">
@@ -171,6 +199,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="smooth.js" defer></script>
 <script src="film.js" defer></script>
+<script src="walk.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

@@ -1,11 +1,9 @@
 /* Aurelia Tower: the numbers that ride on the film (camera height, the sun),
-   the pinned walk through the rooms, the floor picker and the viewing request.
-   The film itself lives in film.js. */
+   the floor picker and the viewing request.
+   The film lives in film.js, the walk through the rooms in walk.js. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const lerp = (a, b, t) => a + (b - a) * t;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- chapter buttons travel through the film ---------- */
   document.addEventListener('click', (e) => {
@@ -33,33 +31,9 @@
     });
   }
 
-  /* ---------- rooms: vertical scroll drives a horizontal walk ---------- */
-  const rooms = $('#rooms'), track = $('#roomsTrack'), roomNo = $('#roomNo'), roomsBar = $('#roomsBar');
-  const pics = [...track.querySelectorAll('.room-pic img')];
-  let roomGoal = 0, roomPos = 0;
-  function roomTarget() {
-    const r = rooms.getBoundingClientRect(), span = r.height - innerHeight;
-    return span > 0 ? clamp(-r.top / span, 0, 1) : 0;
-  }
-  function paintRooms() {
-    const max = Math.max(track.scrollWidth - track.clientWidth, 0);
-    track.style.transform = `translate3d(${-roomPos * max}px, 0, 0)`;
-    const n = pics.length, at = roomPos * (n - 1);
-    roomNo.textContent = Math.min(n, Math.round(at) + 1);
-    roomsBar.style.transform = `scaleX(${(at + 1) / n})`;
-    // each picture settles from a slight zoom as it reaches the middle
-    pics.forEach((img, i) => { const d = Math.min(Math.abs(at - i), 1); img.style.setProperty('--zoom', (1 + d * 0.14).toFixed(3)); });
-  }
-  function roomsTick() {
-    roomGoal = roomTarget();
-    const d = roomGoal - roomPos;
-    if (Math.abs(d) > 0.0005) { roomPos += reduce.matches ? d : d * 0.14; paintRooms(); }
-    requestAnimationFrame(roomsTick);
-  }
-  paintRooms(); requestAnimationFrame(roomsTick);
-
   /* ---------- floors ---------- */
   const rows = $('#floorRows'), plan = $('#plan');
+  const WALK = JSON.parse($('#walkPlan').textContent);
   const NS = 'http://www.w3.org/2000/svg';
   const LOW = 40, HIGH = 68, TOP = 18, BOTTOM = 622;
   const SOLD = new Set([40, 41, 42, 44, 45, 47, 48, 50, 51, 52, 53, 55, 56, 58, 59, 62, 64, 66]);
@@ -82,8 +56,9 @@
 
   function drawPlan(u) {
     plan.replaceChildren();
+    // the penthouse plan is the one the walkthrough's map uses
     const rooms = u.kind === 'pent'
-      ? [['Living', 12, 12, 150, 110, '62 m²'], ['Kitchen', 162, 12, 70, 70, '28 m²'], ['Main bedroom', 232, 12, 76, 110, '34 m²'], ['Bath', 162, 82, 70, 40, '16 m²'], ['Bedroom', 12, 122, 100, 86, '22 m²'], ['Bedroom', 112, 122, 90, 86, '20 m²'], ['Terrace', 202, 122, 106, 86, '30 m²']]
+      ? WALK.rooms.filter((r) => r[5])
       : [['Living and kitchen', 12, 12, 180, 110, '58 m²'], ['Main bedroom', 192, 12, 116, 110, '30 m²'], ['Bedroom', 12, 122, 110, 86, '20 m²'], ['Bath', 122, 122, 70, 86, '12 m²'], ['Balcony', 192, 122, 116, 86, '14 m²']];
     rooms.forEach(([n, x, y, w, h, a]) => {
       el('rect', { class: 'room-fill', x, y, width: w, height: h }, plan);
@@ -92,7 +67,7 @@
     });
     el('rect', { class: 'wall', x: 12, y: 12, width: 296, height: 196 }, plan);
     // the glass corner: two runs of window on the bay side
-    el('path', { class: 'glass', d: u.kind === 'pent' ? 'M12 120 L12 12 L240 12' : 'M12 100 L12 12 L180 12' }, plan);
+    el('path', { class: 'glass', d: u.kind === 'pent' ? WALK.glass : 'M12 100 L12 12 L180 12' }, plan);
   }
 
   const ids = (k) => $(`#${k}`);

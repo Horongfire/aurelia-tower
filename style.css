@@ -3,13 +3,16 @@
  * axes: golden-hour/serif-display/bronze · posture: dark, warm, single accent · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, the film chapters share one layout on purpose so the numbers carry the change */
 /* Hallmark · dismissed F4 · the hero's Book a viewing and the floor picker's button sit on different screens and never show together */
+/* Hallmark · waive 39b · button.door is a 36px ring with the room's name under it, floating in the 360 view · a doorway marker in the walkthrough has to name the room it leads to, so the label is part of the target */
 @import url("./tokens.css");
 @import url("./base.css");
 
 :root { --bar-h: 72px; }
+/* the content edge: the gutter, or the container's edge once the screen is wider than it */
+.film-stage, .walk-stage, .bar { --edge: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
 
 /* bar */
-.bar { position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); height: var(--bar-h); display: flex; align-items: center; gap: var(--space-xl); padding-inline: var(--gutter); color: var(--color-ink); background: linear-gradient(var(--color-veil), transparent); }
+.bar { position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); height: var(--bar-h); display: flex; align-items: center; gap: var(--space-xl); padding-inline: var(--edge); color: var(--color-ink); background: linear-gradient(var(--color-veil), transparent); }
 .wordmark { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); text-decoration: none; margin-right: auto; }
 .bar-nav { display: flex; gap: var(--space-lg); font-size: var(--text-sm); }
 .bar-link { appearance: none; background: none; border: 0; padding: 0; color: var(--color-ink); cursor: pointer; font: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3em; transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
@@ -26,19 +29,22 @@
 .film.ready .film-canvas { opacity: 1; }
 .film-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, var(--color-veil) 0%, color-mix(in oklab, var(--color-shade) 30%, transparent) 38%, transparent 58%), linear-gradient(to bottom, var(--color-veil), transparent 22%); }
 
-.js .cue { position: absolute; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long); }
-.js .cue.on { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), visibility 0s; }
-.cue-hero { left: var(--gutter); bottom: clamp(48px, 10svh, 112px); display: grid; gap: var(--space-md); justify-items: start; max-width: 36rem; }
+/* a cue belongs to one stretch of the film: off it, it leaves the page (and fades out where display can transition) */
+.js .cue { position: absolute; transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), display var(--dur-long) allow-discrete; }
+.js .cue:not(.on) { display: none; opacity: 0; transform: translateY(14px); }
+@starting-style { .js .cue.on { opacity: 0; transform: translateY(14px); } }
+.cue-hero { left: var(--edge); bottom: clamp(48px, 10svh, 112px); display: grid; gap: var(--space-md); justify-items: start; max-width: 36rem; }
 .hero-head { font-size: var(--text-display); font-weight: 400; line-height: 0.96; letter-spacing: var(--tracking-display); max-width: 8ch; }
 .hero-line { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 30ch; }
-.cue-aside { right: var(--gutter); bottom: clamp(48px, 10svh, 112px); font-family: var(--font-display); font-size: var(--text-title); color: var(--color-ink-2); max-width: 18ch; text-align: right; }
-.cue-meter { right: var(--gutter); top: calc(var(--bar-h) + var(--space-md)); display: grid; justify-items: end; gap: var(--space-2xs); }
+.cue-aside { right: var(--edge); bottom: clamp(48px, 10svh, 112px); font-family: var(--font-display); font-size: var(--text-title); color: var(--color-ink-2); max-width: 18ch; text-align: right; }
+.cue-meter { right: var(--edge); top: calc(var(--bar-h) + var(--space-md)); display: grid; justify-items: end; gap: var(--space-2xs); }
 .meter-value { font-family: var(--font-display); font-size: var(--text-counter); line-height: 1; font-variant-numeric: tabular-nums; }
 .meter-label, .sun-label { font-size: var(--text-sm); color: var(--color-muted); }
 .cue-chapter { top: 50%; max-width: 30rem; display: grid; gap: var(--space-sm); }
-.js .cue-chapter { transform: translateY(calc(-50% + 14px)); }
 .js .cue-chapter.on { transform: translateY(-50%); }
-.cue-left { left: var(--gutter); }
+.js .cue-chapter:not(.on) { transform: translateY(calc(-50% + 14px)); }
+@starting-style { .js .cue-chapter.on { transform: translateY(calc(-50% + 14px)); } }
+.cue-left { left: var(--edge); }
 .chapter-head, .section-head { font-size: var(--text-section); font-weight: 400; line-height: 1.02; letter-spacing: var(--tracking-display); }
 .chapter-line { color: var(--color-ink-2); max-width: 34ch; }
 .facts { margin: var(--space-md) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-md); }
@@ -59,24 +65,61 @@
 .btn:disabled { background: transparent; border-color: var(--color-rule); color: var(--color-muted); cursor: not-allowed; transform: none; }
 .btn-small { font-size: var(--text-sm); padding: var(--space-xs) var(--space-md); }
 
-/* rooms: a pinned horizontal walk */
-.rooms { position: relative; height: 420svh; }
-.rooms-stage { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); min-height: 480px; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-lg); padding: var(--space-lg) 0 var(--space-xl); }
-.rooms-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-lg); padding-inline: var(--gutter); }
-.rooms-count { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.rooms-count span { color: var(--color-ink); }
-.rooms-track { display: flex; gap: var(--space-xl); padding-inline: var(--gutter); will-change: transform; min-height: 0; }
-.room { margin: 0; flex: 0 0 min(72vw, calc((100svh - 260px) * 1.78)); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-sm); min-height: 0; }
-.room-pic { overflow: hidden; border-radius: var(--radius-card); min-height: 0; }
-.room-pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1.12)); transform-origin: 50% 50%; }
-.room figcaption { display: flex; justify-content: space-between; gap: var(--space-md); }
-.room-name { font-family: var(--font-display); font-size: var(--text-title); }
-.room-area { color: var(--color-muted); }
-.rooms-progress { height: 2px; margin-inline: var(--gutter); background: var(--color-rule); overflow: hidden; }
-.rooms-progress span { display: block; height: 100%; background: var(--color-accent); transform-origin: left center; transform: scaleX(0.25); }
-html:not(.js) .rooms { height: auto; }
-html:not(.js) .rooms-stage { position: static; height: auto; }
-html:not(.js) .rooms-track { overflow-x: auto; }
+/* rooms: a 360° walk through the penthouse, pinned while the scroll walks the route */
+.walk { position: relative; height: 500svh; }
+.walk-stage { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); min-height: 480px; overflow: hidden; background: var(--color-shade); isolation: isolate; }
+.walk-canvas, .walk-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.walk-canvas { cursor: grab; touch-action: pan-y; outline-offset: -4px; }
+.walk.dragging .walk-canvas { cursor: grabbing; }
+.walk.busy .walk-canvas { cursor: progress; }
+.walk-fallback { object-fit: cover; display: none; }
+.walk.flat .walk-fallback { display: block; }
+.walk.flat .walk-canvas, .walk.flat .walk-doors, .walk.flat .walk-hint { display: none; }
+.walk-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, var(--color-veil) 0%, color-mix(in oklab, var(--color-shade) 25%, transparent) 30%, transparent 46%), linear-gradient(to top, var(--color-veil) 0%, transparent 26%); }
+.walk-doors { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.door { position: absolute; left: 0; top: 0; translate: -50% -18px; pointer-events: auto; appearance: none; border: 0; background: none; padding: var(--space-2xs); color: var(--color-ink); font: inherit; cursor: pointer; display: grid; justify-items: center; gap: var(--space-xs); transition: opacity var(--dur-short) var(--ease-out), display var(--dur-short) allow-discrete; border-radius: var(--radius-card); }
+.door.off { display: none; opacity: 0; }
+@starting-style { .door { opacity: 0; } }
+.door-ring { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--color-ink); background: color-mix(in oklab, var(--color-shade) 35%, transparent); display: grid; place-items: center; transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.door-ring::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+.door-name { font-size: var(--text-sm); font-weight: 500; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-veil); white-space: nowrap; }
+.door:hover .door-ring { transform: scale(1.1); border-color: var(--color-accent); }
+.door:active .door-ring { transform: scale(0.94); }
+.door:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.walk-copy { position: absolute; left: var(--edge); top: var(--space-lg); max-width: 26rem; display: grid; gap: var(--space-sm); pointer-events: none; }
+.walk-room { display: grid; gap: var(--space-xs); margin-top: var(--space-sm); }
+.walk-name { font-family: var(--font-display); font-size: var(--text-title); }
+.walk-area { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-muted); margin-left: var(--space-xs); }
+.walk-line { color: var(--color-ink-2); max-width: 34ch; }
+.walk-hint { font-size: var(--text-sm); color: var(--color-muted); max-width: 32ch; transition: opacity var(--dur-long) var(--ease-out); }
+.walk.looked .walk-hint { opacity: 0; }
+.walk-map { margin: 0; flex: none; width: clamp(200px, 19vw, 268px); padding: var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-veil); }
+.walk-map svg { width: 100%; height: auto; overflow: visible; }
+.map-room { fill: color-mix(in oklab, var(--color-paper-2) 70%, transparent); stroke: var(--color-rule); }
+.walk-map text { fill: var(--color-muted); font-size: 9px; font-family: var(--font-body); pointer-events: none; }
+.map-glass { fill: none; stroke: var(--color-accent); stroke-width: 2.5; opacity: 0.7; }
+.map-rail { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.map-cone { fill: color-mix(in oklab, var(--color-accent) 30%, transparent); stroke: none; pointer-events: none; }
+.map-dot { cursor: pointer; }
+.map-dot .map-hit { fill: transparent; stroke: none; }
+.map-dot circle:last-child { fill: var(--color-paper); stroke: var(--color-ink-2); stroke-width: 1.5; transition: fill var(--dur-short) var(--ease-out); }
+.map-dot:hover circle:last-child { fill: var(--color-ink-2); }
+.map-dot.here circle:last-child { fill: var(--color-accent); stroke: var(--color-accent); }
+.map-dot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.map-dot:focus-visible .map-hit { stroke: var(--color-focus); stroke-width: 1.5; }
+.walk-foot { position: absolute; left: var(--edge); right: var(--edge); bottom: var(--space-xl); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); pointer-events: none; }
+.walk-foot > * { pointer-events: auto; }
+.walk-nav { display: grid; justify-items: end; gap: var(--space-sm); min-width: 0; }
+.walk-count { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.walk-count span { color: var(--color-ink); }
+.walk-steps { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-xs); }
+.step { appearance: none; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-veil); color: var(--color-ink); font: inherit; font-size: var(--text-sm); padding: var(--space-xs) var(--space-md); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.step:hover { border-color: var(--color-ink-2); }
+.step:active { transform: scale(0.97); }
+.step[aria-current="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; }
+html:not(.js) .walk { height: auto; }
+html:not(.js) .walk-stage { position: relative; }
+html:not(.js) .walk-fallback { display: block; }
 
 /* floors */
 .floors { padding: var(--section-gap) var(--gutter); }
@@ -120,8 +163,8 @@ html:not(.js) .rooms-track { overflow-x: auto; }
 .visit-form { display: grid; gap: var(--space-md); justify-items: start; }
 .visit-line { color: var(--color-ink-2); }
 .field { display: grid; gap: var(--space-2xs); width: 100%; font-size: var(--text-sm); color: var(--color-muted); }
-.field input { width: 100%; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-md); transition: border-color var(--dur-short) var(--ease-out); }
-.field input:hover { border-color: var(--color-muted); }
+.field input { width: 100%; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-md); transition: border-color var(--dur-short) var(--ease-out); }
+.field input:hover { border-color: var(--color-ink-2); }
 .field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
 .field input[readonly] { color: var(--color-ink-2); }
 .field input[aria-invalid="true"] { border-color: var(--color-error); }
@@ -144,9 +187,21 @@ html:not(.js) .rooms-track { overflow-x: auto; }
   .film-still { object-position: 40% 50%; }
   .film-shade { background: linear-gradient(to top, var(--color-veil) 0%, color-mix(in oklab, var(--color-shade) 40%, transparent) 55%, transparent 75%), linear-gradient(to bottom, var(--color-veil), transparent 22%); }
   .cue-chapter, .js .cue-chapter, .js .cue-chapter.on { top: auto; bottom: var(--space-xl); left: var(--gutter); right: var(--gutter); }
-  .js .cue-chapter { transform: translateY(14px); }
   .js .cue-chapter.on { transform: none; }
-  .room { flex-basis: 84vw; }
+  .js .cue-chapter:not(.on) { transform: translateY(14px); }
+  @starting-style { .js .cue-chapter.on { transform: translateY(14px); } }
+  .walk { height: 460svh; }
+  .walk-copy { right: var(--gutter); top: var(--space-sm); gap: var(--space-2xs); }
+  .walk-copy .section-head { font-size: var(--text-xl); }
+  .walk-room { margin-top: 0; gap: var(--space-2xs); }
+  .walk-line { font-size: var(--text-sm); }
+  .walk-shade { background: linear-gradient(to bottom, var(--color-veil) 0%, color-mix(in oklab, var(--color-shade) 30%, transparent) 30%, transparent 44%), linear-gradient(to top, var(--color-veil) 0%, transparent 34%); }
+  .walk-map { width: 150px; padding: var(--space-2xs); }
+  .walk-foot { bottom: var(--space-md); flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
+  .walk-nav { justify-items: stretch; width: 100%; }
+  .walk-count, .walk-map text { display: none; }
+  .walk-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2xs); }
+  .step { padding: var(--space-xs) var(--space-2xs); font-size: var(--text-xs); }
   .tower-wrap { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-md); }
   .unit-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
