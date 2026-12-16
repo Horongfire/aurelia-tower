@@ -3,899 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aurelia Tower residences</title>
-<meta name="claude:search" content="Concept demo of a luxury residential tower website for a fictional development, Aurelia Tower. A twisting 3D skyscraper stands over a golden-hour city; drag the floor slider to light up a floor, then step inside to see the real view from that height, rising above the clouds near the top. Real estate, choose your floor, Three.js website.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0f0c0a;--ink:#f6efe6;--mut:#b8ab9c;--line:rgba(246,239,230,.16);--acc:#f0b36a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;margin:0;line-height:1.02}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<title>Aurelia Tower, residences over Seoha Bay</title>
+<meta name="description" content="Aurelia Tower: sixty-eight floors of residences over Seoha Bay. Fly in to the corner penthouse, walk the rooms, pick a floor. A concept site by Perigee.">
+<meta name="theme-color" content="#1c1712">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/aerial-golden.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<style>
-#scrolly{position:relative;height:360vh}
-#caps{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:4;text-align:center;pointer-events:none}
-#caps h2{font-size:clamp(40px,7vw,104px);font-weight:850;letter-spacing:-.035em;line-height:1;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;position:absolute;left:0;right:0;text-shadow:0 6px 40px #000a}
-#caps h2.on{opacity:1;transform:none}
-#caps h2 em{font-style:normal;color:var(--acc)}
-.scrolled .copy{opacity:0!important;transform:translateY(16px)}
-#prog{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);z-index:6;width:0}
-#stage{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;background:#d98c5f}
-#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0f0c0a99,#0f0c0a00 42%),linear-gradient(0deg,#0f0c0a88,#0f0c0a00 26%);z-index:1}
-.top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:20px;padding:20px 28px;z-index:5}
-.logo{font-family:Fraunces,serif;font-size:22px;letter-spacing:.18em}
-.logo small{display:block;font-family:Manrope,sans-serif;font-size:11px;letter-spacing:.08em;color:var(--mut)}
-.top nav{display:flex;gap:24px;margin-left:28px;font-size:14px;color:#e8dccd}
-.top a{color:inherit;text-decoration:none}
-.top .book{margin-left:auto;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid #f6efe655;display:inline-flex;align-items:center;font-size:14px;text-decoration:none;backdrop-filter:blur(6px)}
-.copy{position:absolute;left:28px;bottom:64px;max-width:520px;z-index:4;transition:opacity .5s;pointer-events:none}
-.copy h1{font-size:clamp(46px,6.6vw,92px)}
-.copy p{color:#efe3d4;max-width:400px;margin:18px 0 0}
-.copy small{display:block;margin-top:14px;color:var(--mut);font-size:13px}
-.pov .copy{opacity:0}
-.card{position:absolute;right:28px;top:50%;transform:translateY(-50%);width:330px;z-index:6;padding:22px;border-radius:22px;background:#1c140fb8;border:1px solid #ffffff24;backdrop-filter:blur(16px)}
-.card h2{font-size:22px}
-.card .sub{color:var(--mut);font-size:13px;margin:4px 0 16px}
-.fl{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.fl b{font-family:Fraunces,serif;font-weight:600;font-size:72px;line-height:.9}
-.fl span{color:var(--mut);font-size:13px;text-align:right}
-.fl span strong{display:block;color:var(--ink);font-size:15px}
-input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--acc);height:28px}
-.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
-.row2 div{background:#ffffff0d;border-radius:12px;padding:10px 12px}
-.row2 dt{font-size:11px;color:var(--mut)}.row2 dd{margin:0;font-weight:700}
-.cbtn{width:100%;min-height:50px;border-radius:999px;background:var(--acc);color:#1d120a;font-weight:700}
-.cbtn.ghost{background:#ffffff14;color:var(--ink);margin-top:8px}
-.hintv{position:absolute;left:50%;top:86px;transform:translateX(-50%);z-index:4;background:#1c140fcc;border:1px solid #ffffff22;padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .4s;white-space:nowrap;pointer-events:none}
-.pov .hintv{opacity:1}
-#load{position:absolute;inset:0;display:grid;place-items:center;z-index:9;background:#2a1a12;transition:opacity .8s}#load.done{opacity:0;pointer-events:none}#load p{color:#e8dccd}
-@media (max-width:820px){.top nav{display:none}.top{padding:14px 16px}.copy{left:16px;right:16px;bottom:auto;top:82px}.copy p{font-size:15px}.card{left:12px;right:12px;width:auto;top:auto;bottom:12px;transform:none;padding:16px}.fl b{font-size:52px}.row2{margin:10px 0}#stage{height:92svh}}
-</style>
-<div id="scrolly">
-<section id="stage">
- <canvas id="c" aria-label="3D residential tower over a city. Use the floor slider to change floors"></canvas>
- <header class="top"><div class="logo">AURELIA<small>TOWER · RESIDENCES</small></div><nav><a href="#homes">Residences</a><a href="#sky">Amenities</a><a href="#visit">Visit</a></nav><a class="book" href="#visit">Book a viewing</a></header>
- <div class="copy"><h1>Choose your floor.<br>Then your view.</h1><p>96 floors over the river. Slide to any floor and step inside to see exactly what you will wake up to.</p><small>Concept demo · fictional development</small></div>
- <div class="hintv">Drag to look around · slide to change floors</div>
- <aside class="card" aria-live="polite">
-  <h2>Choose your floor</h2><p class="sub" id="viewName">City and river</p>
-  <div class="fl"><b id="flN">48</b><span><strong id="flH">192 m</strong>above the river</span></div>
-  <input type="range" id="fl" min="2" max="96" value="48" aria-label="Floor">
-  <div class="ticks"><span>2</span><span>clouds from 72</span><span>96</span></div>
-  <dl class="row2"><div><dt>Residence from</dt><dd id="flP">$3.2M</dd></div><div><dt>Homes on floor</dt><dd id="flU">4</dd></div></dl>
-  <button class="cbtn" id="go">See the view from floor 48</button>
-  <button class="cbtn ghost" id="out" hidden>← Back to the tower</button>
- </aside>
-  <div id="caps" aria-hidden="true"><h2>96 floors over<br>the <em>river.</em></h2><h2>Rise with<br>the <em>tower.</em></h2><h2>Floor 90.<br>Above the <em>clouds.</em></h2></div>
- <div id="prog"></div>
- <div id="load"><p>Raising the tower…</p></div>
-</section>
-</div>
+<header class="bar">
+  <a class="wordmark" href="#top">Aurelia</a>
+  <nav class="bar-nav" aria-label="Chapters">
+    <button type="button" class="bar-link" data-go="enter">The residence</button>
+    <a class="bar-link" href="#rooms">Rooms</a>
+    <a class="bar-link" href="#floors">Floors</a>
+  </nav>
+  <a class="btn btn-small" href="#visit">Book a viewing</a>
+</header>
 
-<style>
-section.band{padding:96px 0;border-top:1px solid var(--line)}
-.band h2{font-size:clamp(36px,5vw,64px)}
-.band .lead{color:var(--mut);max-width:600px;margin:14px 0 36px}
-.homes{display:grid;gap:12px}
-.home{display:grid;grid-template-columns:200px minmax(0,1fr) 140px;gap:20px;align-items:center;padding:18px 20px;border-radius:16px;background:#ffffff08;border:1px solid var(--line)}
-.home h3{font-size:26px}.home p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.home .bar{height:14px;border-radius:7px;background:#ffffff10;overflow:hidden}.home .bar i{display:block;height:100%;background:linear-gradient(90deg,#c9713f,var(--acc))}
-.home b{text-align:right;font-size:18px}
-@media (max-width:700px){.home{grid-template-columns:minmax(0,1fr) auto}.home .bar{grid-column:1/-1}}
-.amen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.am{padding:24px;border-radius:18px;background:#ffffff08;border:1px solid var(--line)}
-.am b{display:block;font-family:Fraunces,serif;font-size:44px;font-weight:600;color:var(--acc)}
-.am h3{font-size:24px;margin-top:6px}.am p{color:var(--mut);font-size:14px;margin:8px 0 0}
-.am button{margin-top:14px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px}
-@media (max-width:820px){.amen{grid-template-columns:1fr}}
-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px}
-label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
-input[type=text],input[type=email],select{min-height:50px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;padding:0 14px;font-size:16px;color:var(--ink)}
-form .full{grid-column:1/-1}
-form button{min-height:54px;border-radius:999px;background:var(--acc);color:#1d120a;font-weight:700}
-#thanks{color:var(--acc);min-height:22px}
-@media (max-width:600px){form{grid-template-columns:1fr}}
-footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px}footer b{color:var(--ink)}
-</style>
-<section class="band" id="homes"><div class="wrap">
- <h2>Residences by height</h2><p class="lead">The higher you go, the fewer homes share a floor. Bar length shows the starting price. Prices are sample data.</p>
- <div class="homes" id="homeList"></div>
-</div></section>
-<section class="band" id="sky"><div class="wrap">
- <h2>Life above the city</h2><p class="lead">Shared floors are spread through the tower. Tap one to fly there.</p>
- <div class="amen" id="amen"></div>
-</div></section>
-<section class="band" id="visit"><div class="wrap">
- <h2>Book a private viewing</h2><p class="lead">Tell us your floor and we will show you that exact view in person.</p>
- <form id="form"><label>Name<input type="text" required autocomplete="name"></label><label>Email<input type="email" required autocomplete="email"></label>
- <label class="full">Floor you liked<select id="selF"></select></label><button class="full" type="submit">Request a viewing</button><p id="thanks" class="full" aria-live="polite"></p></form>
-</div></section>
-<footer><div class="wrap"><span><b>AURELIA TOWER</b> is a fictional development</span><span>Concept demo by <a href="https://perigee-one.vercel.app" style="color:inherit"><b>Perigee Studio</b></a> · <a href="https://perigee-one.vercel.app" style="color:inherit">more work</a></span></div></footer>
+<main id="top">
+  <!-- one continuous film: the bay, the tower, the terrace, the room from day to night, the bay again -->
+  <section class="film" aria-label="Aurelia Tower from the air, into the corner penthouse, from day to night">
+    <div class="film-stage">
+      <img class="film-still" src="assets/aerial-golden.webp" alt="A slender gold-finned tower on a bay at golden hour, a suspension bridge behind it" width="1344" height="752">
+      <canvas class="film-canvas" aria-hidden="true"></canvas>
+      <div class="film-shade" aria-hidden="true"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
-<script>( function () {
-	var CopyShader = {
-		uniforms: {
-			'tDiffuse': {
-				value: null
-			},
-			'opacity': {
-				value: 1.0
-			}
-		},
-		vertexShader:
-  `
-		varying vec2 vUv;
-		void main() {
-			vUv = uv;
-			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
-		}`,
-		fragmentShader:
-  `
-		uniform float opacity;
-		uniform sampler2D tDiffuse;
-		varying vec2 vUv;
-		void main() {
-			vec4 texel = texture2D( tDiffuse, vUv );
-			gl_FragColor = opacity * texel;
-		}`
-	};
-	THREE.CopyShader = CopyShader;
-} )();
-( function () {
-	const LuminosityHighPassShader = {
-		shaderID: 'luminosityHighPass',
-		uniforms: {
-			'tDiffuse': {
-				value: null
-			},
-			'luminosityThreshold': {
-				value: 1.0
-			},
-			'smoothWidth': {
-				value: 1.0
-			},
-			'defaultColor': {
-				value: new THREE.Color( 0x000000 )
-			},
-			'defaultOpacity': {
-				value: 0.0
-			}
-		},
-		vertexShader:
-  `
-		varying vec2 vUv;
-		void main() {
-			vUv = uv;
-			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
-		}`,
-		fragmentShader:
-  `
-		uniform sampler2D tDiffuse;
-		uniform vec3 defaultColor;
-		uniform float defaultOpacity;
-		uniform float luminosityThreshold;
-		uniform float smoothWidth;
-		varying vec2 vUv;
-		void main() {
-			vec4 texel = texture2D( tDiffuse, vUv );
-			vec3 luma = vec3( 0.299, 0.587, 0.114 );
-			float v = dot( texel.xyz, luma );
-			vec4 outputColor = vec4( defaultColor.rgb, defaultOpacity );
-			float alpha = smoothstep( luminosityThreshold, luminosityThreshold + smoothWidth, v );
-			gl_FragColor = mix( outputColor, texel, alpha );
-		}`
-	};
-	THREE.LuminosityHighPassShader = LuminosityHighPassShader;
-} )();
-( function () {
-	const VignetteShader = {
-		uniforms: {
-			'tDiffuse': {
-				value: null
-			},
-			'offset': {
-				value: 1.0
-			},
-			'darkness': {
-				value: 1.0
-			}
-		},
-		vertexShader:
-  `
-		varying vec2 vUv;
-		void main() {
-			vUv = uv;
-			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
-		}`,
-		fragmentShader:
-  `
-		uniform float offset;
-		uniform float darkness;
-		uniform sampler2D tDiffuse;
-		varying vec2 vUv;
-		void main() {
-			vec4 texel = texture2D( tDiffuse, vUv );
-			vec2 uv = ( vUv - vec2( 0.5 ) ) * vec2( offset );
-			gl_FragColor = vec4( mix( texel.rgb, vec3( 1.0 - darkness ), dot( uv, uv ) ), texel.a );
-		}`
-	};
-	THREE.VignetteShader = VignetteShader;
-} )();
-( function () {
-	class EffectComposer {
-		constructor( renderer, renderTarget ) {
-			this.renderer = renderer;
-			if ( renderTarget === undefined ) {
-				const parameters = {
-					minFilter: THREE.LinearFilter,
-					magFilter: THREE.LinearFilter,
-					format: THREE.RGBAFormat
-				};
-				const size = renderer.getSize( new THREE.Vector2() );
-				this._pixelRatio = renderer.getPixelRatio();
-				this._width = size.width;
-				this._height = size.height;
-				renderTarget = new THREE.WebGLRenderTarget( this._width * this._pixelRatio, this._height * this._pixelRatio, parameters );
-				renderTarget.texture.name = 'EffectComposer.rt1';
-			} else {
-				this._pixelRatio = 1;
-				this._width = renderTarget.width;
-				this._height = renderTarget.height;
-			}
-			this.renderTarget1 = renderTarget;
-			this.renderTarget2 = renderTarget.clone();
-			this.renderTarget2.texture.name = 'EffectComposer.rt2';
-			this.writeBuffer = this.renderTarget1;
-			this.readBuffer = this.renderTarget2;
-			this.renderToScreen = true;
-			this.passes = []; // dependencies
-			if ( THREE.CopyShader === undefined ) {
-				console.error( 'THREE.EffectComposer relies on THREE.CopyShader' );
-			}
-			if ( THREE.ShaderPass === undefined ) {
-				console.error( 'THREE.EffectComposer relies on THREE.ShaderPass' );
-			}
-			this.copyPass = new THREE.ShaderPass( THREE.CopyShader );
-			this.clock = new THREE.Clock();
-		}
-		swapBuffers() {
-			const tmp = this.readBuffer;
-			this.readBuffer = this.writeBuffer;
-			this.writeBuffer = tmp;
-		}
-		addPass( pass ) {
-			this.passes.push( pass );
-			pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
-		}
-		insertPass( pass, index ) {
-			this.passes.splice( index, 0, pass );
-			pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
-		}
-		removePass( pass ) {
-			const index = this.passes.indexOf( pass );
-			if ( index !== - 1 ) {
-				this.passes.splice( index, 1 );
-			}
-		}
-		isLastEnabledPass( passIndex ) {
-			for ( let i = passIndex + 1; i < this.passes.length; i ++ ) {
-				if ( this.passes[ i ].enabled ) {
-					return false;
-				}
-			}
-			return true;
-		}
-		render( deltaTime ) {
-			if ( deltaTime === undefined ) {
-				deltaTime = this.clock.getDelta();
-			}
-			const currentRenderTarget = this.renderer.getRenderTarget();
-			let maskActive = false;
-			for ( let i = 0, il = this.passes.length; i < il; i ++ ) {
-				const pass = this.passes[ i ];
-				if ( pass.enabled === false ) continue;
-				pass.renderToScreen = this.renderToScreen && this.isLastEnabledPass( i );
-				pass.render( this.renderer, this.writeBuffer, this.readBuffer, deltaTime, maskActive );
-				if ( pass.needsSwap ) {
-					if ( maskActive ) {
-						const context = this.renderer.getContext();
-						const stencil = this.renderer.state.buffers.stencil; //context.stencilFunc( context.NOTEQUAL, 1, 0xffffffff );
-						stencil.setFunc( context.NOTEQUAL, 1, 0xffffffff );
-						this.copyPass.render( this.renderer, this.writeBuffer, this.readBuffer, deltaTime ); //context.stencilFunc( context.EQUAL, 1, 0xffffffff );
-						stencil.setFunc( context.EQUAL, 1, 0xffffffff );
-					}
-					this.swapBuffers();
-				}
-				if ( THREE.MaskPass !== undefined ) {
-					if ( pass instanceof THREE.MaskPass ) {
-						maskActive = true;
-					} else if ( pass instanceof THREE.ClearMaskPass ) {
-						maskActive = false;
-					}
-				}
-			}
-			this.renderer.setRenderTarget( currentRenderTarget );
-		}
-		reset( renderTarget ) {
-			if ( renderTarget === undefined ) {
-				const size = this.renderer.getSize( new THREE.Vector2() );
-				this._pixelRatio = this.renderer.getPixelRatio();
-				this._width = size.width;
-				this._height = size.height;
-				renderTarget = this.renderTarget1.clone();
-				renderTarget.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
-			}
-			this.renderTarget1.dispose();
-			this.renderTarget2.dispose();
-			this.renderTarget1 = renderTarget;
-			this.renderTarget2 = renderTarget.clone();
-			this.writeBuffer = this.renderTarget1;
-			this.readBuffer = this.renderTarget2;
-		}
-		setSize( width, height ) {
-			this._width = width;
-			this._height = height;
-			const effectiveWidth = this._width * this._pixelRatio;
-			const effectiveHeight = this._height * this._pixelRatio;
-			this.renderTarget1.setSize( effectiveWidth, effectiveHeight );
-			this.renderTarget2.setSize( effectiveWidth, effectiveHeight );
-			for ( let i = 0; i < this.passes.length; i ++ ) {
-				this.passes[ i ].setSize( effectiveWidth, effectiveHeight );
-			}
-		}
-		setPixelRatio( pixelRatio ) {
-			this._pixelRatio = pixelRatio;
-			this.setSize( this._width, this._height );
-		}
-	}
-	class Pass {
-		constructor() {
-			this.enabled = true; // if set to true, the pass indicates to swap read and write buffer after rendering
-			this.needsSwap = true; // if set to true, the pass clears its buffer before rendering
-			this.clear = false; // if set to true, the result of the pass is rendered to screen. This is set automatically by EffectComposer.
-			this.renderToScreen = false;
-		}
-		setSize( ) {}
-		render( ) {
-			console.error( 'THREE.Pass: .render() must be implemented in derived pass.' );
-		}
-	} // Helper for passes that need to fill the viewport with a single quad.
-	const _camera = new THREE.OrthographicCamera( - 1, 1, 1, - 1, 0, 1 ); // https://github.com/mrdoob/three.js/pull/21358
-	const _geometry = new THREE.BufferGeometry();
-	_geometry.setAttribute( 'position', new THREE.Float32BufferAttribute( [ - 1, 3, 0, - 1, - 1, 0, 3, - 1, 0 ], 3 ) );
-	_geometry.setAttribute( 'uv', new THREE.Float32BufferAttribute( [ 0, 2, 0, 0, 2, 0 ], 2 ) );
-	class FullScreenQuad {
-		constructor( material ) {
-			this._mesh = new THREE.Mesh( _geometry, material );
-		}
-		dispose() {
-			this._mesh.geometry.dispose();
-		}
-		render( renderer ) {
-			renderer.render( this._mesh, _camera );
-		}
-		get material() {
-			return this._mesh.material;
-		}
-		set material( value ) {
-			this._mesh.material = value;
-		}
-	}
-	THREE.EffectComposer = EffectComposer;
-	THREE.FullScreenQuad = FullScreenQuad;
-	THREE.Pass = Pass;
-} )();
-( function () {
-	class RenderPass extends THREE.Pass {
-		constructor( scene, camera, overrideMaterial, clearColor, clearAlpha ) {
-			super();
-			this.scene = scene;
-			this.camera = camera;
-			this.overrideMaterial = overrideMaterial;
-			this.clearColor = clearColor;
-			this.clearAlpha = clearAlpha !== undefined ? clearAlpha : 0;
-			this.clear = true;
-			this.clearDepth = false;
-			this.needsSwap = false;
-			this._oldClearColor = new THREE.Color();
-		}
-		render( renderer, writeBuffer, readBuffer
-		) {
-			const oldAutoClear = renderer.autoClear;
-			renderer.autoClear = false;
-			let oldClearAlpha, oldOverrideMaterial;
-			if ( this.overrideMaterial !== undefined ) {
-				oldOverrideMaterial = this.scene.overrideMaterial;
-				this.scene.overrideMaterial = this.overrideMaterial;
-			}
-			if ( this.clearColor ) {
-				renderer.getClearColor( this._oldClearColor );
-				oldClearAlpha = renderer.getClearAlpha();
-				renderer.setClearColor( this.clearColor, this.clearAlpha );
-			}
-			if ( this.clearDepth ) {
-				renderer.clearDepth();
-			}
-			renderer.setRenderTarget( this.renderToScreen ? null : readBuffer ); // TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600
-			if ( this.clear ) renderer.clear( renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil );
-			renderer.render( this.scene, this.camera );
-			if ( this.clearColor ) {
-				renderer.setClearColor( this._oldClearColor, oldClearAlpha );
-			}
-			if ( this.overrideMaterial !== undefined ) {
-				this.scene.overrideMaterial = oldOverrideMaterial;
-			}
-			renderer.autoClear = oldAutoClear;
-		}
-	}
-	THREE.RenderPass = RenderPass;
-} )();
-( function () {
-	class ShaderPass extends THREE.Pass {
-		constructor( shader, textureID ) {
-			super();
-			this.textureID = textureID !== undefined ? textureID : 'tDiffuse';
-			if ( shader instanceof THREE.ShaderMaterial ) {
-				this.uniforms = shader.uniforms;
-				this.material = shader;
-			} else if ( shader ) {
-				this.uniforms = THREE.UniformsUtils.clone( shader.uniforms );
-				this.material = new THREE.ShaderMaterial( {
-					defines: Object.assign( {}, shader.defines ),
-					uniforms: this.uniforms,
-					vertexShader: shader.vertexShader,
-					fragmentShader: shader.fragmentShader
-				} );
-			}
-			this.fsQuad = new THREE.FullScreenQuad( this.material );
-		}
-		render( renderer, writeBuffer, readBuffer
-		) {
-			if ( this.uniforms[ this.textureID ] ) {
-				this.uniforms[ this.textureID ].value = readBuffer.texture;
-			}
-			this.fsQuad.material = this.material;
-			if ( this.renderToScreen ) {
-				renderer.setRenderTarget( null );
-				this.fsQuad.render( renderer );
-			} else {
-				renderer.setRenderTarget( writeBuffer ); // TODO: Avoid using autoClear properties, see https://github.com/mrdoob/three.js/pull/15571#issuecomment-465669600
-				if ( this.clear ) renderer.clear( renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil );
-				this.fsQuad.render( renderer );
-			}
-		}
-	}
-	THREE.ShaderPass = ShaderPass;
-} )();
-( function () {
-	class UnrealBloomPass extends THREE.Pass {
-		constructor( resolution, strength, radius, threshold ) {
-			super();
-			this.strength = strength !== undefined ? strength : 1;
-			this.radius = radius;
-			this.threshold = threshold;
-			this.resolution = resolution !== undefined ? new THREE.Vector2( resolution.x, resolution.y ) : new THREE.Vector2( 256, 256 ); // create color only once here, reuse it later inside the render function
-			this.clearColor = new THREE.Color( 0, 0, 0 ); // render targets
-			const pars = {
-				minFilter: THREE.LinearFilter,
-				magFilter: THREE.LinearFilter,
-				format: THREE.RGBAFormat
-			};
-			this.renderTargetsHorizontal = [];
-			this.renderTargetsVertical = [];
-			this.nMips = 5;
-			let resx = Math.round( this.resolution.x / 2 );
-			let resy = Math.round( this.resolution.y / 2 );
-			this.renderTargetBright = new THREE.WebGLRenderTarget( resx, resy, pars );
-			this.renderTargetBright.texture.name = 'UnrealBloomPass.bright';
-			this.renderTargetBright.texture.generateMipmaps = false;
-			for ( let i = 0; i < this.nMips; i ++ ) {
-				const renderTargetHorizonal = new THREE.WebGLRenderTarget( resx, resy, pars );
-				renderTargetHorizonal.texture.name = 'UnrealBloomPass.h' + i;
-				renderTargetHorizonal.texture.generateMipmaps = false;
-				this.renderTargetsHorizontal.push( renderTargetHorizonal );
-				const renderTargetVertical = new THREE.WebGLRenderTarget( resx, resy, pars );
-				renderTargetVertical.texture.name = 'UnrealBloomPass.v' + i;
-				renderTargetVertical.texture.generateMipmaps = false;
-				this.renderTargetsVertical.push( renderTargetVertical );
-				resx = Math.round( resx / 2 );
-				resy = Math.round( resy / 2 );
-			} // luminosity high pass material
-			if ( THREE.LuminosityHighPassShader === undefined ) console.error( 'THREE.UnrealBloomPass relies on THREE.LuminosityHighPassShader' );
-			const highPassShader = THREE.LuminosityHighPassShader;
-			this.highPassUniforms = THREE.UniformsUtils.clone( highPassShader.uniforms );
-			this.highPassUniforms[ 'luminosityThreshold' ].value = threshold;
-			this.highPassUniforms[ 'smoothWidth' ].value = 0.01;
-			this.materialHighPassFilter = new THREE.ShaderMaterial( {
-				uniforms: this.highPassUniforms,
-				vertexShader: highPassShader.vertexShader,
-				fragmentShader: highPassShader.fragmentShader,
-				defines: {}
-			} ); // Gaussian Blur Materials
-			this.separableBlurMaterials = [];
-			const kernelSizeArray = [ 3, 5, 7, 9, 11 ];
-			resx = Math.round( this.resolution.x / 2 );
-			resy = Math.round( this.resolution.y / 2 );
-			for ( let i = 0; i < this.nMips; i ++ ) {
-				this.separableBlurMaterials.push( this.getSeperableBlurMaterial( kernelSizeArray[ i ] ) );
-				this.separableBlurMaterials[ i ].uniforms[ 'texSize' ].value = new THREE.Vector2( resx, resy );
-				resx = Math.round( resx / 2 );
-				resy = Math.round( resy / 2 );
-			} // Composite material
-			this.compositeMaterial = this.getCompositeMaterial( this.nMips );
-			this.compositeMaterial.uniforms[ 'blurTexture1' ].value = this.renderTargetsVertical[ 0 ].texture;
-			this.compositeMaterial.uniforms[ 'blurTexture2' ].value = this.renderTargetsVertical[ 1 ].texture;
-			this.compositeMaterial.uniforms[ 'blurTexture3' ].value = this.renderTargetsVertical[ 2 ].texture;
-			this.compositeMaterial.uniforms[ 'blurTexture4' ].value = this.renderTargetsVertical[ 3 ].texture;
-			this.compositeMaterial.uniforms[ 'blurTexture5' ].value = this.renderTargetsVertical[ 4 ].texture;
-			this.compositeMaterial.uniforms[ 'bloomStrength' ].value = strength;
-			this.compositeMaterial.uniforms[ 'bloomRadius' ].value = 0.1;
-			this.compositeMaterial.needsUpdate = true;
-			const bloomFactors = [ 1.0, 0.8, 0.6, 0.4, 0.2 ];
-			this.compositeMaterial.uniforms[ 'bloomFactors' ].value = bloomFactors;
-			this.bloomTintColors = [ new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 1, 1, 1 ), new THREE.Vector3( 1, 1, 1 ) ];
-			this.compositeMaterial.uniforms[ 'bloomTintColors' ].value = this.bloomTintColors; // copy material
-			if ( THREE.CopyShader === undefined ) {
-				console.error( 'THREE.UnrealBloomPass relies on THREE.CopyShader' );
-			}
-			const copyShader = THREE.CopyShader;
-			this.copyUniforms = THREE.UniformsUtils.clone( copyShader.uniforms );
-			this.copyUniforms[ 'opacity' ].value = 1.0;
-			this.materialCopy = new THREE.ShaderMaterial( {
-				uniforms: this.copyUniforms,
-				vertexShader: copyShader.vertexShader,
-				fragmentShader: copyShader.fragmentShader,
-				blending: THREE.AdditiveBlending,
-				depthTest: false,
-				depthWrite: false,
-				transparent: true
-			} );
-			this.enabled = true;
-			this.needsSwap = false;
-			this._oldClearColor = new THREE.Color();
-			this.oldClearAlpha = 1;
-			this.basic = new THREE.MeshBasicMaterial();
-			this.fsQuad = new THREE.FullScreenQuad( null );
-		}
-		dispose() {
-			for ( let i = 0; i < this.renderTargetsHorizontal.length; i ++ ) {
-				this.renderTargetsHorizontal[ i ].dispose();
-			}
-			for ( let i = 0; i < this.renderTargetsVertical.length; i ++ ) {
-				this.renderTargetsVertical[ i ].dispose();
-			}
-			this.renderTargetBright.dispose();
-		}
-		setSize( width, height ) {
-			let resx = Math.round( width / 2 );
-			let resy = Math.round( height / 2 );
-			this.renderTargetBright.setSize( resx, resy );
-			for ( let i = 0; i < this.nMips; i ++ ) {
-				this.renderTargetsHorizontal[ i ].setSize( resx, resy );
-				this.renderTargetsVertical[ i ].setSize( resx, resy );
-				this.separableBlurMaterials[ i ].uniforms[ 'texSize' ].value = new THREE.Vector2( resx, resy );
-				resx = Math.round( resx / 2 );
-				resy = Math.round( resy / 2 );
-			}
-		}
-		render( renderer, writeBuffer, readBuffer, deltaTime, maskActive ) {
-			renderer.getClearColor( this._oldClearColor );
-			this.oldClearAlpha = renderer.getClearAlpha();
-			const oldAutoClear = renderer.autoClear;
-			renderer.autoClear = false;
-			renderer.setClearColor( this.clearColor, 0 );
-			if ( maskActive ) renderer.state.buffers.stencil.setTest( false ); // Render input to screen
-			if ( this.renderToScreen ) {
-				this.fsQuad.material = this.basic;
-				this.basic.map = readBuffer.texture;
-				renderer.setRenderTarget( null );
-				renderer.clear();
-				this.fsQuad.render( renderer );
-			} // 1. Extract Bright Areas
-			this.highPassUniforms[ 'tDiffuse' ].value = readBuffer.texture;
-			this.highPassUniforms[ 'luminosityThreshold' ].value = this.threshold;
-			this.fsQuad.material = this.materialHighPassFilter;
-			renderer.setRenderTarget( this.renderTargetBright );
-			renderer.clear();
-			this.fsQuad.render( renderer ); // 2. Blur All the mips progressively
-			let inputRenderTarget = this.renderTargetBright;
-			for ( let i = 0; i < this.nMips; i ++ ) {
-				this.fsQuad.material = this.separableBlurMaterials[ i ];
-				this.separableBlurMaterials[ i ].uniforms[ 'colorTexture' ].value = inputRenderTarget.texture;
-				this.separableBlurMaterials[ i ].uniforms[ 'direction' ].value = UnrealBloomPass.BlurDirectionX;
-				renderer.setRenderTarget( this.renderTargetsHorizontal[ i ] );
-				renderer.clear();
-				this.fsQuad.render( renderer );
-				this.separableBlurMaterials[ i ].uniforms[ 'colorTexture' ].value = this.renderTargetsHorizontal[ i ].texture;
-				this.separableBlurMaterials[ i ].uniforms[ 'direction' ].value = UnrealBloomPass.BlurDirectionY;
-				renderer.setRenderTarget( this.renderTargetsVertical[ i ] );
-				renderer.clear();
-				this.fsQuad.render( renderer );
-				inputRenderTarget = this.renderTargetsVertical[ i ];
-			} // Composite All the mips
-			this.fsQuad.material = this.compositeMaterial;
-			this.compositeMaterial.uniforms[ 'bloomStrength' ].value = this.strength;
-			this.compositeMaterial.uniforms[ 'bloomRadius' ].value = this.radius;
-			this.compositeMaterial.uniforms[ 'bloomTintColors' ].value = this.bloomTintColors;
-			renderer.setRenderTarget( this.renderTargetsHorizontal[ 0 ] );
-			renderer.clear();
-			this.fsQuad.render( renderer ); // Blend it additively over the input texture
-			this.fsQuad.material = this.materialCopy;
-			this.copyUniforms[ 'tDiffuse' ].value = this.renderTargetsHorizontal[ 0 ].texture;
-			if ( maskActive ) renderer.state.buffers.stencil.setTest( true );
-			if ( this.renderToScreen ) {
-				renderer.setRenderTarget( null );
-				this.fsQuad.render( renderer );
-			} else {
-				renderer.setRenderTarget( readBuffer );
-				this.fsQuad.render( renderer );
-			} // Restore renderer settings
-			renderer.setClearColor( this._oldClearColor, this.oldClearAlpha );
-			renderer.autoClear = oldAutoClear;
-		}
-		getSeperableBlurMaterial( kernelRadius ) {
-			return new THREE.ShaderMaterial( {
-				defines: {
-					'KERNEL_RADIUS': kernelRadius,
-					'SIGMA': kernelRadius
-				},
-				uniforms: {
-					'colorTexture': {
-						value: null
-					},
-					'texSize': {
-						value: new THREE.Vector2( 0.5, 0.5 )
-					},
-					'direction': {
-						value: new THREE.Vector2( 0.5, 0.5 )
-					}
-				},
-				vertexShader: `varying vec2 vUv;
-				void main() {
-					vUv = uv;
-					gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
-				}`,
-				fragmentShader: `#include <common>
-				varying vec2 vUv;
-				uniform sampler2D colorTexture;
-				uniform vec2 texSize;
-				uniform vec2 direction;
-				float gaussianPdf(in float x, in float sigma) {
-					return 0.39894 * exp( -0.5 * x * x/( sigma * sigma))/sigma;
-				}
-				void main() {
-					vec2 invSize = 1.0 / texSize;
-					float fSigma = float(SIGMA);
-					float weightSum = gaussianPdf(0.0, fSigma);
-					vec3 diffuseSum = texture2D( colorTexture, vUv).rgb * weightSum;
-					for( int i = 1; i < KERNEL_RADIUS; i ++ ) {
-						float x = float(i);
-						float w = gaussianPdf(x, fSigma);
-						vec2 uvOffset = direction * invSize * x;
-						vec3 sample1 = texture2D( colorTexture, vUv + uvOffset).rgb;
-						vec3 sample2 = texture2D( colorTexture, vUv - uvOffset).rgb;
-						diffuseSum += (sample1 + sample2) * w;
-						weightSum += 2.0 * w;
-					}
-					gl_FragColor = vec4(diffuseSum/weightSum, 1.0);
-				}`
-			} );
-		}
-		getCompositeMaterial( nMips ) {
-			return new THREE.ShaderMaterial( {
-				defines: {
-					'NUM_MIPS': nMips
-				},
-				uniforms: {
-					'blurTexture1': {
-						value: null
-					},
-					'blurTexture2': {
-						value: null
-					},
-					'blurTexture3': {
-						value: null
-					},
-					'blurTexture4': {
-						value: null
-					},
-					'blurTexture5': {
-						value: null
-					},
-					'dirtTexture': {
-						value: null
-					},
-					'bloomStrength': {
-						value: 1.0
-					},
-					'bloomFactors': {
-						value: null
-					},
-					'bloomTintColors': {
-						value: null
-					},
-					'bloomRadius': {
-						value: 0.0
-					}
-				},
-				vertexShader: `varying vec2 vUv;
-				void main() {
-					vUv = uv;
-					gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
-				}`,
-				fragmentShader: `varying vec2 vUv;
-				uniform sampler2D blurTexture1;
-				uniform sampler2D blurTexture2;
-				uniform sampler2D blurTexture3;
-				uniform sampler2D blurTexture4;
-				uniform sampler2D blurTexture5;
-				uniform sampler2D dirtTexture;
-				uniform float bloomStrength;
-				uniform float bloomRadius;
-				uniform float bloomFactors[NUM_MIPS];
-				uniform vec3 bloomTintColors[NUM_MIPS];
-				float lerpBloomFactor(const in float factor) {
-					float mirrorFactor = 1.2 - factor;
-					return mix(factor, mirrorFactor, bloomRadius);
-				}
-				void main() {
-					gl_FragColor = bloomStrength * ( lerpBloomFactor(bloomFactors[0]) * vec4(bloomTintColors[0], 1.0) * texture2D(blurTexture1, vUv) +
-						lerpBloomFactor(bloomFactors[1]) * vec4(bloomTintColors[1], 1.0) * texture2D(blurTexture2, vUv) +
-						lerpBloomFactor(bloomFactors[2]) * vec4(bloomTintColors[2], 1.0) * texture2D(blurTexture3, vUv) +
-						lerpBloomFactor(bloomFactors[3]) * vec4(bloomTintColors[3], 1.0) * texture2D(blurTexture4, vUv) +
-						lerpBloomFactor(bloomFactors[4]) * vec4(bloomTintColors[4], 1.0) * texture2D(blurTexture5, vUv) );
-				}`
-			} );
-		}
-	}
-	UnrealBloomPass.BlurDirectionX = new THREE.Vector2( 1.0, 0.0 );
-	UnrealBloomPass.BlurDirectionY = new THREE.Vector2( 0.0, 1.0 );
-	THREE.UnrealBloomPass = UnrealBloomPass;
-} )();
-</script>
-<script>
-{
-const $=s=>document.querySelector(s);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile=matchMedia('(max-width:820px), (pointer:coarse)').matches;
-const FH=4,NF=96;
-const price=f=>1.4+Math.pow(f/NF,1.6)*8.2;
-const units=f=>f>=90?1:f>=72?2:f>=40?4:6;
-const viewOf=f=>f>=88?'Penthouse sky, clouds below':f>=72?'Above the clouds':f>=40?'River and skyline':f>=15?'Treetops and the old town':'Garden level';
-const fmt=m=>'$'+m.toFixed(1)+'M';
-const TYPES=[['Garden homes','Floors 2–14 · 3 bed',2],['City homes','Floors 15–39 · 3 bed',20],['River homes','Floors 40–71 · 4 bed',50],['Cloud homes','Floors 72–89 · 4 bed',80],['Penthouses','Floors 90–96 · full floor',94]];
-$('#homeList').innerHTML=TYPES.map(([n,d,f])=>`<div class="home"><div><h3>${n}</h3><p>${d}</p></div><div class="bar"><i style="width:${price(f)/price(96)*100}%"></i></div><b>from ${fmt(price(f))}</b></div>`).join('');
-const AM=[[12,'Garden club','Pool, spa and a garden terrace over the treetops.'],[60,'Library lounge','A quiet double-height floor for work and reading.'],[95,'Sky pool','An infinity pool above the clouds, residents only.']];
-$('#amen').innerHTML=AM.map(([f,n,d])=>`<div class="am"><b>${f}F</b><h3>${n}</h3><p>${d}</p><button data-f="${f}">See this view</button></div>`).join('');
-$('#selF').innerHTML=Array.from({length:NF-1},(_,i)=>`<option>${i+2}</option>`).join('');
-$('#form').onsubmit=e=>{e.preventDefault();$('#thanks').textContent=`Thanks! We would book a viewing of floor ${$('#selF').value}. This is a demo, nothing was sent.`};
-let floor=48;
-function ui(){$('#flN').textContent=floor;$('#flH').textContent=floor*FH+' m';$('#flP').textContent=fmt(price(floor));$('#flU').textContent=units(floor);$('#viewName').textContent=viewOf(floor);$('#go').textContent=`See the view from floor ${floor}`;$('#selF').value=floor}
-ui();
-if(window.THREE)init();
-function init(){
-const T=THREE;const stage=$('#stage'),canvas=$('#c');
-const renderer=new T.WebGLRenderer({canvas,antialias:!mobile});renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
-const scene=new T.Scene();const camera=new T.PerspectiveCamera(42,1,1,9000);
-/* ---------- post fx ---------- */
-const fx=(()=>{if(!T.EffectComposer)return null;try{const sz=new T.Vector2(1,1);const rt=renderer.capabilities.isWebGL2&&!mobile?new T.WebGLMultisampleRenderTarget(1,1,{format:T.RGBAFormat}):undefined;const c=new T.EffectComposer(renderer,rt);c.addPass(new T.RenderPass(scene,camera));const b=new T.UnrealBloomPass(new T.Vector2(256,256),.28,.4,.9);c.addPass(b);const v=new T.ShaderPass(T.VignetteShader);v.uniforms.offset.value=.95;v.uniforms.darkness.value=1.15;c.addPass(v);let w0=0,h0=0;return{bloom:b,render(){renderer.getSize(sz);if(sz.x!==w0||sz.y!==h0){w0=sz.x;h0=sz.y;c.setPixelRatio(mobile?1:renderer.getPixelRatio());c.setSize(w0,h0)}c.render()}}}catch(e){return null}})();
+      <div class="cue cue-hero" data-seg="arrive" data-from="0" data-to="0.3">
+        <h1 class="hero-head">Live above the bay.</h1>
+        <p class="hero-line">Sixty-eight floors over Seoha Bay. Residences from the 40th floor up.</p>
+        <a class="btn" href="#visit">Book a viewing</a>
+      </div>
+      <div class="cue cue-meter" data-seg="arrive terrace" aria-hidden="true">
+        <span class="meter-value num" id="alt">412 m</span>
+        <span class="meter-label">Camera height</span>
+      </div>
+      <p class="cue cue-aside" data-seg="arrive" data-from="0.45" data-to="1">Golden hour, on the water.</p>
 
-const cnv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
-function rng(s){let a=s>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const sky=new T.CanvasTexture(cnv(16,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2c3d6b');gr.addColorStop(.3,'#7a6a8f');gr.addColorStop(.43,'#f0a36c');gr.addColorStop(.485,'#f7c08c');gr.addColorStop(.5,'#d99a78');gr.addColorStop(1,'#d99a78');g.fillStyle=gr;g.fillRect(0,0,w,h)}));
-scene.add(new T.Mesh(new T.SphereGeometry(8000,32,16),new T.MeshBasicMaterial({map:sky,side:T.BackSide,fog:false,depthWrite:false})));
-scene.fog=new T.Fog('#d99a78',700,5200);renderer.setClearColor('#d99a78');
-scene.add(new T.HemisphereLight('#ffe1c2','#5a4038',.8));const sun=new T.DirectionalLight('#ffc48a',1.1);sun.position.set(-1200,700,-2000);scene.add(sun);
-const glowC=cnv(128,128,g=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,240,210,1)');gr.addColorStop(.2,'rgba(255,200,140,.7)');gr.addColorStop(1,'rgba(255,160,100,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
-const sunS=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glowC),fog:false,depthWrite:false,transparent:true,blending:T.AdditiveBlending}));sunS.scale.set(2400,2400,1);sunS.position.set(-3200,500,-5600);scene.add(sunS);
-const M=(c,o={})=>new T.MeshLambertMaterial(Object.assign({color:c},o));
-if(T.RGBELoader){const pm=new T.PMREMGenerator(renderer);new T.RGBELoader().setDataType(T.UnsignedByteType).load('assets/sunset.hdr',t=>{scene.environment=pm.fromEquirectangular(t).texture;t.dispose()})}
-const ground=new T.Mesh(new T.CircleGeometry(7400,64),M('#4a3a30'));ground.rotation.x=-Math.PI/2;scene.add(ground);
-const riverTex=new T.CanvasTexture(cnv(64,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#4d3f4c');gr.addColorStop(.5,'#8d6a64');gr.addColorStop(1,'#4d3f4c');g.fillStyle=gr;g.fillRect(0,0,w,h);const r=rng(2);for(let i=0;i<400;i++){g.fillStyle='rgba(255,210,160,'+(r()*.35)+')';g.fillRect(r()*w,r()*h,r()*10+2,1)}}));riverTex.wrapS=T.RepeatWrapping;riverTex.repeat.set(40,1);
-const river=new T.Mesh(new T.PlaneGeometry(14000,420),new T.MeshBasicMaterial({map:riverTex}));river.rotation.x=-Math.PI/2;river.rotation.z=.35;river.position.set(0,1,-900);scene.add(river);
-/* city */
-const winTex=new T.CanvasTexture(cnv(64,128,(g,w,h)=>{g.fillStyle='#6b5a50';g.fillRect(0,0,w,h);const r=rng(3);for(let y=4;y<h;y+=8)for(let x=4;x<w;x+=8){g.fillStyle=r()<.35?'#ffd59a':'#3c3232';g.fillRect(x,y,4,5)}}));
-const cityN=mobile?900:1800,city=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({map:winTex,roughness:.55,metalness:.35,envMapIntensity:.9}),cityN);
-{const o=new T.Object3D(),r=rng(9);let k=0;while(k<cityN){const a=r()*Math.PI*2,d=140+Math.pow(r(),.7)*4200;const x=Math.cos(a)*d,z=Math.sin(a)*d;
- const rz=(z+900)*Math.cos(.35)-x*Math.sin(.35);if(Math.abs(rz+0)<330&&Math.abs(z+900)<1400)continue;/* keep river clear */
- if(x>-60&&z>-60&&d<760)continue;/* keep the camera's fly-in clear */
- const near=Math.max(0,1-d/3000);const h=20+r()*r()*(60+near*220);const w=20+r()*40;o.position.set(x,h/2,z);o.scale.set(w,h,w*(.6+r()*.8));o.rotation.y=r()*Math.PI;o.updateMatrix();city.setMatrixAt(k++,o.matrix)}}
-scene.add(city);
-/* tower */
-const tower=new T.Group();scene.add(tower);
-const slabGeo=new T.CylinderGeometry(1,1,1,8);slabGeo.rotateY(Math.PI/8);
-const glassTex=new T.CanvasTexture(cnv(256,32,(g,w,h)=>{g.fillStyle='#2b3c52';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){const gr=g.createLinearGradient(x,0,x+16,0);gr.addColorStop(0,'#4f6c8c');gr.addColorStop(.6,'#9fb6c9');gr.addColorStop(1,'#33475e');g.fillStyle=gr;g.fillRect(x+1,3,14,h-6)}g.fillStyle='#f3e6d6';g.fillRect(0,0,w,3)}));
-glassTex.wrapS=T.RepeatWrapping;glassTex.repeat.set(4,1);
-const slabs=new T.InstancedMesh(slabGeo,new T.MeshStandardMaterial({map:glassTex,metalness:.85,roughness:.1,envMapIntensity:1.5,emissive:'#2a1c14'}),NF);
-const rad=f=>24-Math.pow(f/NF,2)*8;
-{const o=new T.Object3D();for(let f=0;f<NF;f++){o.position.set(0,f*FH+FH/2,0);o.rotation.set(0,f*1.6*Math.PI/180,0);const r=rad(f);o.scale.set(r,FH*.98,r);o.updateMatrix();slabs.setMatrixAt(f,o.matrix)}}
-tower.add(slabs);
-const crown=new T.Mesh(new T.ConeGeometry(14,60,8),new T.MeshStandardMaterial({color:'#e9dcc9',metalness:.9,roughness:.2}));crown.position.y=NF*FH+30;crown.rotation.y=NF*1.6*Math.PI/180+Math.PI/8;tower.add(crown);
-const podium=new T.Mesh(new T.BoxGeometry(110,14,90),M('#cdbba6'));podium.position.y=7;tower.add(podium);
-const ring=new T.Mesh(new T.TorusGeometry(1,.06,8,8),new T.MeshBasicMaterial({color:'#ffcf8a'}));ring.rotation.x=Math.PI/2;tower.add(ring);
-const ringGlow=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glowC),color:'#ffb060',transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.6}));tower.add(ringGlow);
-/* interior at the window (shown in the floor view) */
-const room=new T.Group();room.visible=false;scene.add(room);
-{const dark=M('#1b1714'),wood=M('#4a3424'),ceil=M('#d9cfc2'),sill=M('#2a2420');
- for(let x=-21;x<=21;x+=3.5){const m=new T.Mesh(new T.BoxGeometry(.14,FH,.22),dark);m.position.set(x,FH/2,0);room.add(m)}
- [[.06,.18],[FH-.12,.24]].forEach(([y,h])=>{const b=new T.Mesh(new T.BoxGeometry(44,h,.3),dark);b.position.set(0,y,0);room.add(b)});
- const fl=new T.Mesh(new T.BoxGeometry(44,.1,14),wood);fl.position.set(0,-.05,7);room.add(fl);
- const cl=new T.Mesh(new T.BoxGeometry(44,.1,14),ceil);cl.position.set(0,FH*.98,7);room.add(cl);
- const rail=new T.Mesh(new T.BoxGeometry(44,.06,.06),M('#8a7a68'));rail.position.set(0,1.05,-.05);room.add(rail);
- [-1,1].forEach(sd=>{const w=new T.Mesh(new T.BoxGeometry(.2,FH,14),ceil);w.position.set(sd*22,FH/2,7);room.add(w)})}
-function placeRoom(f){const r=rad(f)*.97;room.position.set(VIEWDIR.x*r,f*FH,VIEWDIR.z*r);room.rotation.y=Math.atan2(-VIEWDIR.x,-VIEWDIR.z)}
-/* clouds */
-const puff=new T.CanvasTexture(cnv(128,128,g=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,245,235,.95)');gr.addColorStop(.5,'rgba(255,230,210,.5)');gr.addColorStop(1,'rgba(255,220,200,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}));
-const cp=[];{const r=rng(5);for(let i=0;i<(mobile?260:460);i++){const a=r()*Math.PI*2,d=520+r()*2800;const cx=Math.cos(a)*d,cz=Math.sin(a)*d;for(let j=0;j<4;j++)cp.push(cx+(r()-.5)*120,272+r()*26,cz+(r()-.5)*120)}}
-const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cp,3));
-const clouds=new T.Points(cg,new T.PointsMaterial({map:puff,size:130,transparent:true,opacity:.7,depthWrite:false,color:'#ffe9d8'}));scene.add(clouds);
-/* camera */
-const target=new T.Vector3(0,200,0);const goal={r:900,phi:1.3,theta:.6},cur={r:1500,phi:1.05,theta:1.3};
-let mode='orbit',fly=null,auto=!reduce,idle=0,look={yaw:0,pitch:0};const curLook=target.clone();
-function orbPos(o){return new T.Vector3(target.x+o.r*Math.sin(o.phi)*Math.sin(o.theta),target.y+o.r*Math.cos(o.phi),target.z+o.r*Math.sin(o.phi)*Math.cos(o.theta))}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(w<h)goal.r=Math.max(goal.r,1150)}
-new ResizeObserver(resize).observe(stage);resize();
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const lerp=(a,b,t)=>a+(b-a)*t;
-function flyTo(pos,lk,fov,next,dur=2){fly={from:camera.position.clone(),to:pos,fl:curLook.clone(),tl:lk,f0:camera.fov,f1:fov,t0:performance.now(),dur:reduce?1:dur*1000,next};mode='fly'}
-const VIEWDIR=new T.Vector3(-.55,0,-1).normalize();
-function povFor(f){const y=f*FH+FH*.6;const r=rad(f)*.8;return{pos:new T.Vector3(VIEWDIR.x*r,y,VIEWDIR.z*r),look:new T.Vector3(VIEWDIR.x*1000,y-140,VIEWDIR.z*1000)}}
-function enter(){const p=povFor(floor);look={yaw:0,pitch:0};flyTo(p.pos,p.look,60,'pov',2.2);stage.classList.add('pov');$('#go').hidden=true;$('#out').hidden=false;slabs.visible=true}
-function exit(){stage.classList.remove('pov');$('#go').hidden=false;$('#out').hidden=true;flyTo(orbPos(goal),target.clone(),42,'orbit',2);idle=performance.now()}
-$('#go').onclick=enter;$('#out').onclick=exit;
-function setFloor(f){floor=f;$('#fl').value=f;ui();if(mode==='pov'){const p=povFor(f);flyTo(p.pos,p.look,60,'pov',.9)}}
-$('#fl').oninput=e=>{floor=+e.target.value;ui();if(mode==='pov'){const p=povFor(floor);camera.position.copy(p.pos)}};
-$('#amen').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;setFloor(+b.dataset.f);stage.scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(enter,reduce?0:600)};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pov')exit()});
+      <div class="cue cue-chapter cue-left" data-seg="terrace" data-from="0.1" data-to="1">
+        <h2 class="chapter-head">Floor 61, the corner.</h2>
+        <p class="chapter-line">A terrace cut into the facade between the bronze fins, deep enough for a table for eight.</p>
+      </div>
 
-/* ---------- scroll-driven flight ---------- */
-const scrolly=$('#scrolly'),capEls=[...document.querySelectorAll('#caps h2')];
-function scrollP(){const r=scrolly.getBoundingClientRect();const tot=r.height-innerHeight;return tot>0?Math.min(1,Math.max(0,-r.top/tot)):0}
-const V=(x,y,z)=>new T.Vector3(x,y,z);
-const p90=povFor(90);
-const KP=[V(0,0,0),V(520,260,520),V(110,140,70),V(55,330,35),p90.pos.clone()];
-const KL=[V(0,200,0),V(0,220,0),V(0,190,0),V(0,350,0),p90.look.clone()];
-let userTook=-1e9;
-function cr(a,b,c,d,t){const t2=t*t,t3=t2*t;return new T.Vector3().addScaledVector(b,2).addScaledVector(c.clone().sub(a),t).addScaledVector(a.clone().multiplyScalar(2).sub(b.clone().multiplyScalar(5)).add(c.clone().multiplyScalar(4)).sub(d),t2).addScaledVector(b.clone().multiplyScalar(3).sub(a).sub(c.clone().multiplyScalar(3)).add(d),t3).multiplyScalar(.5)}
-function pathAt(P,t){const n=P.length-1;const f=Math.min(n-1e-6,Math.max(0,t*n));const i=Math.floor(f),u=f-i;return cr(P[Math.max(0,i-1)],P[i],P[i+1],P[Math.min(n,i+2)],u)}
-const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-function scripted(sp,now){KP[0].copy(orbPos(cur));KL[0].copy(target);const e=sp<.5?2*sp*sp:1-Math.pow(-2*sp+2,2)/2;
- const p=pathAt(KP,e),l=pathAt(KL,e);const k=reduce?1:1-Math.pow(.003,Math.min(.05,(now-(scripted.t||now))/1000));scripted.t=now;camera.position.lerp(p,k);curLook.lerp(l,k);camera.lookAt(curLook);
- const f=42+sm(.75,1,sp)*(mobile?24:18);if(Math.abs(camera.fov-f)>.05){camera.fov=f;camera.updateProjectionMatrix()}if(sp>.85&&floor!==90){floor=90;$('#fl').value=90;ui()}}
-function syncCurFromCamera(){const d=camera.position.clone().sub(target);cur.r=d.length();cur.phi=Math.acos(Math.min(1,Math.max(-1,d.y/cur.r)));cur.theta=Math.atan2(d.x,d.z);Object.assign(goal,cur);camera.fov=42;camera.updateProjectionMatrix()}
-function capsFor(sp){const k=sp<.18?-1:sp<.45?0:sp<.75?1:sp<.98?2:-1;capEls.forEach((h,i)=>h.classList.toggle('on',i===k));stage.classList.toggle('scrolled',sp>.06);$('#prog').style.width=(sp*100)+'%'}
-const ptr={down:false,x:0,y:0};
-canvas.addEventListener('pointerdown',e=>{if(mode==='orbit'&&scrollP()>.01&&performance.now()-userTook>2500){syncCurFromCamera()}userTook=performance.now();ptr.down=true;ptr.x=e.clientX;ptr.y=e.clientY;auto=false;idle=performance.now()});
-addEventListener('pointerup',()=>{ptr.down=false});
-canvas.addEventListener('pointermove',e=>{if(!ptr.down)return;const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;idle=performance.now();
- if(mode==='orbit'){goal.theta-=dx*.004;if(e.pointerType==='mouse')goal.phi=Math.min(1.5,Math.max(.5,goal.phi-dy*.003))}else if(mode==='pov'){look.yaw=Math.max(-1.6,Math.min(1.6,look.yaw-dx*.004));look.pitch=Math.max(-.6,Math.min(.4,look.pitch+dy*.003))}});
-let last=performance.now(),vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(stage);
-function frame(now){requestAnimationFrame(frame);if(!vis||document.hidden){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;
- const fy=floor*FH+FH/2,r=rad(floor)+1.2;ring.position.y=fy;ring.scale.set(r,r,r*.0+r);ring.rotation.z=floor*1.6*Math.PI/180;ringGlow.position.set(0,fy,0);ringGlow.scale.set(r*7,r*3,1);ringGlow.visible=ring.visible=(mode==='orbit'&&scrollP()<.55)||(mode==='fly'&&fly.next==='orbit');
- if(!reduce)clouds.position.x=Math.sin(now/9000)*40;
- const spv=scrollP();capsFor(false?0:spv);if(mode==='orbit'&&!false&&spv>.005&&now-userTook>2500){scripted(spv,now)}else if(mode==='orbit'){if(!auto&&!reduce&&now-idle>9000)auto=true;if(auto)goal.theta+=dt*.04;const k=1-Math.pow(.03,dt);cur.r=lerp(cur.r,goal.r,k);cur.phi=lerp(cur.phi,goal.phi,k);cur.theta=lerp(cur.theta,goal.theta,k);target.y=lerp(target.y,Math.max(140,fy*.8),k);camera.position.copy(orbPos(cur));curLook.copy(target);camera.lookAt(curLook)}
- else if(mode==='fly'){const t=Math.min(1,(now-fly.t0)/fly.dur),e=ease(t);camera.position.lerpVectors(fly.from,fly.to,e);curLook.lerpVectors(fly.fl,fly.tl,e);camera.lookAt(curLook);camera.fov=lerp(fly.f0,fly.f1,e);camera.updateProjectionMatrix();if(t>=1){mode=fly.next;if(mode==='orbit')Object.assign(cur,goal)}}
- else if(mode==='pov'){const p=povFor(floor);camera.position.lerp(p.pos,1-Math.pow(.001,dt));const b=p.look.clone().sub(p.pos);const yaw=Math.atan2(b.x,b.z)+look.yaw,pitch=Math.atan2(b.y,Math.hypot(b.x,b.z))+look.pitch;curLook.set(camera.position.x+Math.cos(pitch)*Math.sin(yaw)*100,camera.position.y+Math.sin(pitch)*100,camera.position.z+Math.cos(pitch)*Math.cos(yaw)*100);camera.lookAt(curLook)}
- {const sp2=scrollP();const inRoom=mode==='pov'||(mode==='fly'&&fly&&fly.next==='pov')||(mode==='orbit'&&sp2>.9);room.visible=inRoom;slabs.visible=!inRoom;if(inRoom)placeRoom(floor)}
- (fx?fx.render():renderer.render(scene,camera))}
-camera.position.copy(orbPos(cur));camera.lookAt(target);requestAnimationFrame(frame);
-setTimeout(()=>$('#load').classList.add('done'),250);
-window.__demo={setFloor,enter,exit};
-}
-}
-</script>
+      <div class="cue cue-chapter cue-left" data-seg="enter" data-from="0.3" data-to="1">
+        <h2 class="chapter-head">Glass on two sides.</h2>
+        <p class="chapter-line">The living room turns the corner, so the bay, the bridge and the hills sit in one long window.</p>
+        <dl class="facts">
+          <div><dt>View</dt><dd class="num">270°</dd></div>
+          <div><dt>Ceiling</dt><dd class="num">3.4 m</dd></div>
+          <div><dt>Floor</dt><dd>Travertine</dd></div>
+        </dl>
+      </div>
+
+      <div class="cue cue-chapter cue-left" data-seg="dusk" data-from="0.04" data-to="1">
+        <h2 class="chapter-head">The sun sets later up here.</h2>
+        <p class="chapter-line">At 226 metres the sun stays up a few minutes longer than on the street. Then the bridge lights come on.</p>
+        <div class="sunmeter">
+          <p class="sun-time num" id="sunTime">18:04</p>
+          <div class="sun-track" aria-hidden="true"><span id="sunBar"></span></div>
+          <p class="sun-label" id="sunLabel">Sun 4° above the hills</p>
+        </div>
+      </div>
+
+      <div class="cue cue-outro" data-seg="pullback" data-from="0.62" data-to="1">
+        <p class="outro-name">Aurelia Tower</p>
+        <p class="outro-line">Twelve residences left.</p>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="filmPlan">
+  [
+    {"id": "arrive", "seq": "arrive", "n": 121, "len": 2.6, "focus": [0.4, 0.5], "tall": [0.165, 0.735]},
+    {"id": "terrace", "seq": "terrace", "n": 121, "len": 2.2, "focus": [0.5, 0.5], "tall": [0.265, 0.735]},
+    {"id": "enter", "seq": "enter", "n": 121, "len": 2.4, "focus": [0.5, 0.6], "tall": [0.265, 0.835]},
+    {"id": "dusk", "seq": "dusk", "n": 121, "len": 2.6, "focus": [0.6, 0.6], "tall": [0.365, 0.835]},
+    {"id": "pullback", "seq": "pullback", "n": 121, "len": 2.6, "focus": [0.6, 0.36], "tall": [0.125, 0.835]}
+  ]
+  </script>
+
+  <!-- rooms: a pinned horizontal walk through the residence -->
+  <section class="rooms" id="rooms" aria-labelledby="roomsHead">
+    <div class="rooms-stage">
+      <div class="rooms-head">
+        <h2 class="section-head" id="roomsHead">Walk the residence.</h2>
+        <p class="rooms-count num" aria-hidden="true"><span id="roomNo">1</span> of 4</p>
+      </div>
+      <div class="rooms-track" id="roomsTrack">
+        <figure class="room">
+          <div class="room-pic"><img src="assets/living.webp" alt="Corner living room with a boucle sofa, a walnut table and windows over the bay at golden hour" width="1344" height="752" loading="lazy"></div>
+          <figcaption><span class="room-name">Living</span><span class="room-area num">62 m²</span></figcaption>
+        </figure>
+        <figure class="room">
+          <div class="room-pic"><img src="assets/kitchen.webp" alt="Kitchen with a travertine island, walnut cabinets and three ceramic pendants" width="1344" height="752" loading="lazy"></div>
+          <figcaption><span class="room-name">Kitchen</span><span class="room-area num">28 m²</span></figcaption>
+        </figure>
+        <figure class="room">
+          <div class="room-pic"><img src="assets/bedroom.webp" alt="Main bedroom with a low walnut bed, sheer curtains and the bay outside" width="1344" height="752" loading="lazy"></div>
+          <figcaption><span class="room-name">Main bedroom</span><span class="room-area num">34 m²</span></figcaption>
+        </figure>
+        <figure class="room">
+          <div class="room-pic"><img src="assets/bath.webp" alt="Bathroom with a stone bathtub in front of a window over the bay" width="1344" height="752" loading="lazy"></div>
+          <figcaption><span class="room-name">Bath</span><span class="room-area num">16 m²</span></figcaption>
+        </figure>
+      </div>
+      <div class="rooms-progress" aria-hidden="true"><span id="roomsBar"></span></div>
+    </div>
+  </section>
+
+  <!-- floors: pick a floor on the tower, read its residence -->
+  <section class="floors" id="floors" aria-labelledby="floorsHead">
+    <div class="floors-inner">
+      <div class="floors-copy">
+        <h2 class="section-head" id="floorsHead">Pick a floor.</h2>
+        <p class="floors-line">Floors 40 to 68, two residences a floor below the 60th, one above it. Gold floors are still open.</p>
+        <div class="unit" id="unit" aria-live="polite">
+          <p class="unit-floor num" id="unitFloor">Floor 61</p>
+          <p class="unit-name" id="unitName">Penthouse, the corner</p>
+          <dl class="unit-specs">
+            <div><dt>Area</dt><dd class="num" id="unitArea">212 m²</dd></div>
+            <div><dt>Bedrooms</dt><dd class="num" id="unitBeds">3</dd></div>
+            <div><dt>Height</dt><dd class="num" id="unitHeight">226 m</dd></div>
+            <div><dt>Price</dt><dd class="num" id="unitPrice">$6.4M</dd></div>
+          </dl>
+          <a class="btn" href="#visit" id="unitBook">Book a viewing of floor 61</a>
+        </div>
+      </div>
+      <div class="tower-wrap">
+        <svg class="tower" id="tower" viewBox="58 0 112 640" role="group" aria-label="Tower floors 40 to 68">
+          <path class="tower-body" d="M74 640 L146 640 L138 0 L82 0 Z"/>
+          <g id="floorRows"></g>
+          <path class="tower-fin" d="M82 0 C 100 180, 60 420, 74 640" />
+          <path class="tower-fin" d="M138 0 C 120 200, 160 430, 146 640" />
+        </svg>
+        <svg class="plan" id="plan" viewBox="0 0 320 220" aria-label="Floor plan of the selected residence"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- a viewing request (posts nowhere, it is a demo) -->
+  <section class="visit" id="visit" aria-labelledby="visitHead">
+    <div class="visit-inner">
+      <figure class="visit-figure"><img src="assets/living-night.webp" alt="The corner living room at night, the bridge lit across the bay" width="1344" height="752" loading="lazy"></figure>
+      <form class="visit-form" id="visitForm" novalidate>
+        <h2 class="section-head" id="visitHead">See it at golden hour.</h2>
+        <p class="visit-line">Viewings run from 5 pm so you arrive with the light.</p>
+        <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Residence</span><input name="unit" id="visitUnit" value="Floor 61, penthouse" readonly></label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="btn" type="submit">Request a viewing</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Aurelia Tower, Seoha Bay and every price are fictional. Pictures and film made with AI.</p>
+  <p>A concept by <a href="https://perigee-one.vercel.app">Perigee</a>.</p>
+</footer>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="smooth.js" defer></script>
+<script src="film.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
