@@ -73,6 +73,10 @@
 .walk.dragging .walk-canvas { cursor: grabbing; }
 .walk.busy .walk-canvas { cursor: progress; }
 .walk-fallback { object-fit: cover; display: none; }
+/* a walking clip lies over the canvas: it appears at once (its first frame is the view underneath) and fades as the 360 view takes over */
+.walk-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity var(--dur-long) var(--ease-out); }
+.walk-clip.on { opacity: 1; transition: none; }
+.walk.walking .walk-canvas { cursor: default; }
 .walk.flat .walk-fallback { display: block; }
 .walk.flat .walk-canvas, .walk.flat .walk-doors, .walk.flat .walk-hint { display: none; }
 .walk-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, var(--color-veil) 0%, color-mix(in oklab, var(--color-shade) 25%, transparent) 30%, transparent 46%), linear-gradient(to top, var(--color-veil) 0%, transparent 26%); }
@@ -104,7 +108,8 @@
 .map-dot .map-hit { fill: transparent; stroke: none; }
 .map-dot circle:last-child { fill: var(--color-paper); stroke: var(--color-ink-2); stroke-width: 1.5; transition: fill var(--dur-short) var(--ease-out); }
 .map-dot:hover circle:last-child { fill: var(--color-ink-2); }
-.map-dot.here circle:last-child { fill: var(--color-accent); stroke: var(--color-accent); }
+.map-dot.here circle:last-child { fill: var(--color-paper); stroke: var(--color-accent); }
+.map-walker { fill: var(--color-accent); pointer-events: none; }
 .map-dot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .map-dot:focus-visible .map-hit { stroke: var(--color-focus); stroke-width: 1.5; }
 .walk-foot { position: absolute; left: var(--edge); right: var(--edge); bottom: var(--space-xl); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); pointer-events: none; }

@@ -1,9 +1,12 @@
 /* Walk the residence: one 360° photograph per spot, drawn on a WebGL canvas.
    Drag to look around; tap a doorway (or a room below, or a dot on the plan)
-   to walk there: the camera turns to the doorway, pushes in, and the next room
-   fades up around you. Scrolling through the pinned section walks the same
-   route in order. The plan in the corner shows where you stand and which way
-   you face. */
+   to go there. Where a doorway has a walking clip, the camera turns to it,
+   the clip (which starts on exactly that view) plays you through the door and
+   into the next room, and the 360 view takes over on the clip's last frame.
+   Elsewhere the camera pushes in and the next room fades up around you.
+   Scrolling through the pinned section walks the same route in order. The
+   plan in the corner shows where you stand and which way you face, and the
+   dot travels with the clip. */
 (() => {
   const walk = document.querySelector('.walk');
   if (!walk) return;
@@ -23,7 +26,8 @@
   const wrap = (d) => ((d + 540) % 360) - 180; // to -180..180
 
   /* ---------- view state ---------- */
-  let cur = spots[0], yaw = cur.start, pitch = 0, drift = 0, vfov = 65, aspect = 1;
+  // vfov is the resting field of view; fov is the one drawn (they differ while a walk hands over)
+  let cur = spots[0], yaw = cur.start, pitch = 0, drift = 0, vfov = 65, fov = 65, aspect = 1;
   let W = 1, H = 1, dirty = true, anim = null, vel = 0;
 
   /* ---------- WebGL: a full-screen triangle that looks up the panorama per pixel ---------- */
@@ -83,7 +87,31 @@
     return loading[s.id];
   }
   // the rooms next door load while you look around this one
-  const preloadNear = (s) => s.links.forEach((l) => load(byId[l.to]));
+  const preloadNear = (s) => s.links.forEach((l) => { load(byId[l.to]); if (l.walk && gl && !reduce.matches) clip(l.walk.src); });
+
+  /* ---------- walking clips: muted video laid over the canvas ---------- */
+  const clips = {};
+  function clip(src) {
+    if (clips[src]) return clips[src];
+    const v = document.createElement('video');
+    v.className = 'walk-clip'; v.muted = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.src = `assets/walk/${src}.mp4`;
+    cv.after(v);
+    return (clips[src] = v);
+  }
+  // resolves true once the clip can play through its start, false if it cannot load in time
+  const ready = (v) => (v.readyState >= 3 ? Promise.resolve(true) : new Promise((res) => {
+    const done = (ok) => { v.removeEventListener('canplay', yes); v.removeEventListener('error', no); clearTimeout(t); res(ok); };
+    const yes = () => done(true), no = () => done(false), t = setTimeout(() => done(v.readyState >= 3), 5000);
+    v.addEventListener('canplay', yes); v.addEventListener('error', no);
+  }));
+  // a clip is 16:9 and hfov degrees across, laid cover-fit over the stage;
+  // the 360 view lines up with it at this vertical field of view
+  const clipFov = (hfov) => {
+    const t = Math.tan(hfov * RAD / 2);
+    return 2 * Math.atan(aspect >= 16 / 9 ? t / aspect : t * 9 / 16) / RAD;
+  };
 
   /* ---------- layout ---------- */
   function layout() {
@@ -93,6 +121,7 @@
     if (gl) gl.viewport(0, 0, cv.width, cv.height);
     // about 108° across on a wide screen, never more than 88° tall on a phone
     vfov = clamp(2 * Math.atan(Math.tan(54 * RAD) / aspect) / RAD, 55, 88);
+    if (!anim) fov = vfov;
     dirty = true;
   }
   const pitchRange = () => [-82 + vfov / 2, 72 - vfov / 2];
@@ -127,14 +156,14 @@
       b.type = 'button'; b.className = 'door'; b.dataset.to = l.to;
       b.innerHTML = `<span class="door-ring" aria-hidden="true"></span><span class="door-name">${to.name}</span>`;
       b.setAttribute('aria-label', `Walk to the ${to.name.toLowerCase()}`);
-      b.addEventListener('click', () => go(to, l.yaw));
+      b.addEventListener('click', () => go(to));
       layer.append(b);
     });
   }
   function placeSpots() {
     const vy = yaw + drift;
     [...layer.children].forEach((b, i) => {
-      const l = cur.links[i], q = project(l.yaw, l.pitch, vy, pitch, vfov);
+      const l = cur.links[i], q = project(l.yaw, l.pitch, vy, pitch, fov);
       const show = q && !anim && q.x > -40 && q.x < W + 40;
       b.classList.toggle('off', !show);
       b.tabIndex = show ? 0 : -1;
@@ -145,7 +174,7 @@
   /* ---------- the plan in the corner ---------- */
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
-  let cone, dots = {};
+  let cone, walker, dots = {};
   function buildMap() {
     data.rooms.forEach(([n, x, y, w, h]) => {
       el('rect', { class: 'map-room', x, y, width: w, height: h }, map);
@@ -162,12 +191,22 @@
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(s); } });
       dots[s.id] = g;
     });
+    // where you are: sits on the room's dot, travels between dots during a walk
+    walker = el('circle', { class: 'map-walker', r: 4.5 }, map);
   }
   function placeCone() {
-    const s = anim ? anim.to : cur;
-    const b = (s.north + yaw + drift) * RAD, half = Math.atan(Math.tan(vfov * RAD / 2) * aspect), r = 34;
-    const p = (a) => `${(s.x + Math.sin(a) * r).toFixed(1)} ${(s.y - Math.cos(a) * r).toFixed(1)}`;
-    cone.setAttribute('d', `M${s.x} ${s.y} L${p(b - half)} A${r} ${r} 0 0 1 ${p(b + half)} Z`);
+    let x = cur.x, y = cur.y, bearing = cur.north + yaw + drift;
+    if (anim && anim.kind === 'walk') {
+      // the marker walks from one room to the next while the clip plays
+      const v = anim.v, k = v.duration ? clamp(v.currentTime / v.duration, 0, 1) : 0, a = anim.from, b = anim.to;
+      x = lerp(a.x, b.x, k); y = lerp(a.y, b.y, k);
+      const b0 = a.north + anim.link.yaw, b1 = b.north + anim.link.walk.face;
+      bearing = b0 + wrap(b1 - b0) * k;
+    }
+    const b = bearing * RAD, half = Math.atan(Math.tan(fov * RAD / 2) * aspect), r = 34;
+    const p = (a) => `${(x + Math.sin(a) * r).toFixed(1)} ${(y - Math.cos(a) * r).toFixed(1)}`;
+    cone.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)} L${p(b - half)} A${r} ${r} 0 0 1 ${p(b + half)} Z`);
+    walker.setAttribute('cx', x.toFixed(1)); walker.setAttribute('cy', y.toFixed(1));
   }
 
   /* ---------- room steps ---------- */
@@ -187,35 +226,74 @@
   }
 
   /* ---------- walking ---------- */
-  async function go(to, doorYaw, fromScroll) {
-    if (to === cur && !anim) return;
-    if (anim) finish();
+  let going = false;
+  async function go(to, fromScroll) {
+    if (to === cur || anim || going) return;
     if (!fromScroll) syncScroll(to);
-    const from = cur, vy = yaw + drift;
-    walk.classList.add('busy');
-    await load(to);
-    walk.classList.remove('busy');
-    const toward = doorYaw != null ? doorYaw : vy;
-    anim = { from, to, t0: performance.now(), dur: reduce.matches ? 320 : 1250, y0: vy, y1: vy + wrap(toward - vy), p0: pitch };
-    cur = to; yaw = to.start - drift; pitch = 0; vel = 0;
+    const from = cur, link = from.links.find((l) => l.to === to.id);
+    const v = link && link.walk && gl && !reduce.matches ? clip(link.walk.src) : null;
+    going = true; walk.classList.add('busy');
+    const [, ok] = await Promise.all([load(to), v ? ready(v) : false]);
+    going = false; walk.classList.remove('busy');
+    if (v && ok) turn(from, to, link, v); else dolly(from, to);
+  }
+
+  // turn to the doorway at the clip's framing; the clip starts on that exact view
+  function turn(from, to, link, v) {
+    const vy = yaw + drift, d = wrap(link.yaw - vy);
+    anim = { kind: 'turn', from, to, link, v, t0: performance.now(), dur: 360 + Math.abs(d) * 4, y0: vy, y1: vy + d, p0: pitch, f0: fov, f1: clipFov(90) };
+    vel = 0; walk.classList.add('walking');
+  }
+  async function stroll(a) {
+    const v = a.v;
+    anim = { ...a, kind: 'walk' };
+    v.currentTime = 0;
+    try { await v.play(); } catch { anim = null; walk.classList.remove('walking'); dolly(a.from, a.to); return; }
+    const show = () => v.classList.add('on');
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else v.addEventListener('playing', show, { once: true });
+    label(a.to);
+    v.onended = () => arrive(a);
+  }
+  // the 360 view takes over on the clip's last frame, then eases back to the resting view
+  function arrive(a) {
+    const w = a.link.walk;
+    a.v.onended = null;
+    cur = a.to; yaw = w.face - drift; pitch = w.pitch; fov = clipFov(w.hfov);
+    buildSpots(); preloadNear(cur);
+    anim = { kind: 'settle', t0: performance.now(), dur: 900, f0: fov, p0: pitch };
+    render(performance.now());
+    a.v.classList.remove('on');
+  }
+  function dolly(from, to) {
+    anim = { kind: 'dolly', from, to, t0: performance.now(), dur: reduce.matches ? 320 : 1250, y0: yaw + drift, p0: pitch };
+    cur = to; yaw = to.start - drift; pitch = 0; vel = 0; fov = vfov;
     label(to); buildSpots(); dirty = true;
     preloadNear(to);
   }
-  function finish() { anim = null; dirty = true; }
+  function finish() { anim = null; fov = vfov; walk.classList.remove('walking'); dirty = true; }
 
   function render(now) {
-    if (anim) {
-      const k = clamp((now - anim.t0) / anim.dur, 0, 1), still = reduce.matches;
-      const turn = ease(clamp(k * 1.5, 0, 1));
-      const fade = smooth(0.32, 0.9, k);
-      gl && gl.clear(gl.COLOR_BUFFER_BIT);
+    const a = anim, k = a ? clamp((now - a.t0) / a.dur, 0, 1) : 0, e = 0.5 - Math.cos(k * Math.PI) / 2;
+    if (gl && a && a.kind === 'turn') {
+      fov = lerp(a.f0, a.f1, e);
+      draw(a.from, lerp(a.y0, a.y1, e), lerp(a.p0, 0, e), fov, 1);
+      if (k >= 1) { yaw = a.y1 - drift; pitch = 0; stroll(a); }
+    } else if (a && a.kind === 'walk') {
+      // the clip covers the stage
+    } else if (gl && a && a.kind === 'settle') {
+      fov = lerp(a.f0, vfov, e); pitch = lerp(a.p0, 0, e);
+      draw(cur, yaw + drift, pitch, fov, 1);
+      if (k >= 1) finish();
+    } else if (a && a.kind === 'dolly') {
+      const still = reduce.matches, fade = smooth(0.32, 0.9, k);
       if (gl) {
-        draw(anim.from, still ? anim.y0 : lerp(anim.y0, anim.y1, turn), still ? anim.p0 : lerp(anim.p0, 0, turn), still ? vfov : vfov * (1 - 0.32 * ease(k)), 1);
-        draw(anim.to, yaw + drift, pitch, still ? vfov : vfov * (1 + 0.22 * (1 - ease(k))), fade);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        draw(a.from, a.y0, still ? a.p0 : lerp(a.p0, 0, ease(k)), still ? vfov : vfov * (1 - 0.32 * ease(k)), 1);
+        draw(a.to, yaw + drift, pitch, still ? vfov : vfov * (1 + 0.22 * (1 - ease(k))), fade);
       }
       if (k >= 1) finish();
     } else if (gl) {
-      draw(cur, yaw + drift, pitch, vfov, 1);
+      draw(cur, yaw + drift, pitch, fov, 1);
     }
     placeSpots(); placeCone();
   }
@@ -223,13 +301,13 @@
   /* ---------- drag to look ---------- */
   let drag = null;
   cv.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || anim) return;
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), touch: e.pointerType !== 'mouse' };
     vel = 0; cv.setPointerCapture(e.pointerId); walk.classList.add('dragging', 'looked');
   });
   cv.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    const k = vfov / H, now = performance.now(), dx = e.clientX - drag.x;
+    const k = fov / H, now = performance.now(), dx = e.clientX - drag.x;
     yaw -= dx * k;
     if (!drag.touch) pitch = clamp(pitch + (e.clientY - drag.y) * k, ...pitchRange());
     vel = -dx * k / Math.max(now - drag.t, 1) * 16;
@@ -239,7 +317,7 @@
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { vel = 0; up(); });
   cv.addEventListener('keydown', (e) => {
     const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key];
-    if (!k) return;
+    if (!k || anim) return;
     e.preventDefault(); walk.classList.add('looked');
     yaw += k[0]; pitch = clamp(pitch + k[1], ...pitchRange()); dirty = true;
   });
@@ -267,10 +345,11 @@
   function tick(now) {
     if (!running) return;
     const st = scrollState();
-    if (st.idx !== lastIdx) { lastIdx = st.idx; go(spots[st.idx], undefined, true); }
+    // a room's stretch reached during a walk is walked to once that walk ends
+    if (st.idx !== lastIdx && !anim && !going) { lastIdx = st.idx; go(spots[st.idx], true); }
     const d = reduce.matches ? 0 : (st.t - 0.5) * 22;
     if (Math.abs(d - drift) > 0.01) { drift += (d - drift) * 0.12; dirty = true; }
-    if (!drag && Math.abs(vel) > 0.01) { yaw += vel; vel *= 0.92; dirty = true; }
+    if (!drag && !anim && Math.abs(vel) > 0.01) { yaw += vel; vel *= 0.92; dirty = true; }
     if (dirty || anim) { dirty = false; render(now); }
     requestAnimationFrame(tick);
   }

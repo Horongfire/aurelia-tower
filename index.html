@@ -119,26 +119,45 @@
     "glass": "M12 122 L12 12 L308 12 L308 122",
     "rail": "M12 122 L12 208 L102 208",
     "spots": [
-      {"id": "living", "name": "Living room", "short": "Living", "area": "62 m²", "x": 72, "y": 64, "north": -150, "start": -20,
-       "line": "The sofa faces the bridge. The kitchen opens off one side, the bedrooms are down the hall.",
-       "still": "assets/living.webp", "alt": "Corner living room with a boucle sofa and windows over the bay at golden hour",
-       "links": [{"to": "kitchen", "yaw": -162, "pitch": -6}, {"to": "terrace", "yaw": -50, "pitch": -10}, {"to": "bedroom", "yaw": 162, "pitch": -6}]},
-      {"id": "kitchen", "name": "Kitchen", "short": "Kitchen", "area": "28 m²", "x": 174, "y": 58, "north": -115, "start": 10,
-       "line": "A travertine island three metres long, walnut to the ceiling, the sun over the sink at six.",
-       "still": "assets/kitchen.webp", "alt": "Kitchen with a travertine island, walnut cabinets and three ceramic pendants",
-       "links": [{"to": "living", "yaw": 176, "pitch": -8}, {"to": "bedroom", "yaw": 152, "pitch": -4}]},
-      {"id": "bedroom", "name": "Main bedroom", "short": "Bedroom", "area": "34 m²", "x": 277, "y": 64, "north": -95, "start": -25,
-       "line": "The bed faces the sunset. Walnut wardrobes, linen curtains, the bath through the door.",
-       "still": "assets/bedroom.webp", "alt": "Main bedroom with a low walnut bed, sheer curtains and the bay outside",
-       "links": [{"to": "bath", "yaw": -150, "pitch": -6}, {"to": "kitchen", "yaw": 112, "pitch": -4}]},
-      {"id": "bath", "name": "Bath", "short": "Bath", "area": "16 m²", "x": 226, "y": 56, "north": -20, "start": 0,
-       "line": "A travertine tub at the window. At 226 metres nobody looks in.",
-       "still": "assets/bath.webp", "alt": "Bathroom with a stone bathtub in front of a window over the bay",
-       "links": [{"to": "bedroom", "yaw": -168, "pitch": -6}]},
       {"id": "terrace", "name": "Terrace", "short": "Terrace", "area": "30 m²", "x": 57, "y": 165, "north": -95, "start": 4,
        "line": "Cut into the facade between the bronze fins. A table for eight, and the whole bay.",
-       "still": "assets/terrace.webp", "alt": "The corner terrace between bronze fins, a table for eight and the bay at golden hour",
-       "links": [{"to": "living", "yaw": 178, "pitch": -6}]}
+       "still": "assets/terrace.webp",
+       "alt": "The corner terrace between bronze fins, a table for eight and the bay at golden hour",
+       "links": [
+         {"to": "living", "yaw": 178, "pitch": -6, "walk": {"src": "terrace-living", "face": 141.43, "pitch": 0.04, "hfov": 89.05}}
+       ]},
+      {"id": "living", "name": "Living room", "short": "Living", "area": "62 m²", "x": 72, "y": 64, "north": -150, "start": -20,
+       "line": "The sofa faces the bridge. The kitchen opens off one side, the bedrooms are down the hall.",
+       "still": "assets/living.webp",
+       "alt": "Corner living room with a boucle sofa and windows over the bay at golden hour",
+       "links": [
+         {"to": "kitchen", "yaw": -165, "pitch": -6, "walk": {"src": "living-kitchen", "face": -75, "pitch": 0.08, "hfov": 89.15}},
+         {"to": "terrace", "yaw": -45, "pitch": -10, "walk": {"src": "living-terrace", "face": 0.14, "pitch": 0.04, "hfov": 90}},
+         {"to": "bedroom", "yaw": 162, "pitch": -6}
+       ]},
+      {"id": "kitchen", "name": "Kitchen", "short": "Kitchen", "area": "28 m²", "x": 174, "y": 58, "north": -115, "start": 10,
+       "line": "A travertine island three metres long, walnut to the ceiling, the sun over the sink at six.",
+       "still": "assets/kitchen.webp",
+       "alt": "Kitchen with a travertine island, walnut cabinets and three ceramic pendants",
+       "links": [
+         {"to": "living", "yaw": 176, "pitch": -8},
+         {"to": "bedroom", "yaw": 152, "pitch": -4, "walk": {"src": "kitchen-bedroom", "face": -61, "pitch": 0.17, "hfov": 88.42}}
+       ]},
+      {"id": "bedroom", "name": "Main bedroom", "short": "Bedroom", "area": "34 m²", "x": 277, "y": 64, "north": -95, "start": -25,
+       "line": "The bed faces the sunset. Walnut wardrobes, linen curtains, the bath through the door.",
+       "still": "assets/bedroom.webp",
+       "alt": "Main bedroom with a low walnut bed, sheer curtains and the bay outside",
+       "links": [
+         {"to": "bath", "yaw": -150, "pitch": -6, "walk": {"src": "bedroom-bath", "face": 5.05, "pitch": 0, "hfov": 89.94}},
+         {"to": "kitchen", "yaw": 112, "pitch": -4}
+       ]},
+      {"id": "bath", "name": "Bath", "short": "Bath", "area": "16 m²", "x": 226, "y": 56, "north": -20, "start": 0,
+       "line": "A travertine tub at the window. At 226 metres nobody looks in.",
+       "still": "assets/bath.webp",
+       "alt": "Bathroom with a stone bathtub in front of a window over the bay",
+       "links": [
+         {"to": "bedroom", "yaw": -168, "pitch": -6}
+       ]}
     ]
   }
   </script>
