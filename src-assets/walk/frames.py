@@ -20,6 +20,7 @@ WALKS = {
     'kitchen-bedroom': ('kitchen', 152, 'bedroom', -60),
     'bedroom-bath': ('bedroom', -150, 'bath', 5),
     'living-terrace': ('living', -45, 'terrace', 0),
+    'terrace-living': ('terrace', 178, 'living', 140),
 }
 
 
