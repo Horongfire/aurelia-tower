@@ -71,11 +71,9 @@
 .walk-canvas, .walk-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
 .walk-canvas { cursor: grab; touch-action: pan-y; outline-offset: -4px; }
 .walk.dragging .walk-canvas { cursor: grabbing; }
-.walk.busy .walk-canvas { cursor: progress; }
 .walk-fallback { object-fit: cover; display: none; }
-/* a walking clip lies over the canvas: it appears at once (its first frame is the view underneath) and fades as the 360 view takes over */
-.walk-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity var(--dur-long) var(--ease-out); }
-.walk-clip.on { opacity: 1; transition: none; }
+/* the filmed walk lies over the 360 view, which waits underneath on the same framing */
+.walk-clip { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .walk.walking .walk-canvas { cursor: default; }
 .walk.flat .walk-fallback { display: block; }
 .walk.flat .walk-canvas, .walk.flat .walk-doors, .walk.flat .walk-hint { display: none; }
