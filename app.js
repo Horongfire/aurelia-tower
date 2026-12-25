@@ -120,3 +120,6 @@
     form.reset(); pick(current);
   });
 })();
+
+/* once the words scroll under it, the bar gets a floor of its own */
+(() => { const bar = document.querySelector('.bar'), first = document.querySelector('.floors'); if (!bar || !first) return; const look = () => bar.classList.toggle('solid', first.getBoundingClientRect().top < bar.offsetHeight); addEventListener('scroll', look, { passive: true }); look(); })();

@@ -213,3 +213,6 @@ html:not(.js) .walk-fallback { display: block; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
+.bar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-paper); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.bar.solid::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .bar::before { transition: none; } }
